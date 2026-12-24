@@ -3,8 +3,8 @@ import pandas as pd
 import pytest
 
 from ta_indicators.indicators import (
-    atr, cmf, double_smooth, ema, macd, mmo, roc, rolling, rsi, sdev, sma,
-    td_sequential, tsi,
+    atr, cmf, double_smooth, ema, macd, macd_histogram, macd_signal, mmo, roc,
+    rolling, rsi, sdev, sma, td_sequential, tsi,
 )
 
 N = 60
@@ -32,6 +32,8 @@ SINGLE = {
     "double_smooth": lambda src: double_smooth(src, slow=10, fast=4),
     "ema": lambda src: ema(src, n=5),
     "macd": lambda src: macd(src, slow=10, fast=4),
+    "macd_histogram": lambda src: macd_histogram(src, slow=10, fast=4, signal=3),
+    "macd_signal": lambda src: macd_signal(src, slow=10, fast=4, signal=3),
     "mmo": lambda src: mmo(src, n=5),
     "roc": lambda src: roc(src, n=3),
     "rolling": lambda src: rolling(src, n=5, fn="mean"),
@@ -42,6 +44,11 @@ SINGLE = {
     "tsi": lambda src: tsi(src, slow=10, fast=4),
 }
 CASES = pytest.mark.parametrize("name", sorted(SINGLE))
+# The ones wrapped with series_in_series_out
+NAN_AWARE = pytest.mark.parametrize(
+    "name",
+    ["double_smooth", "ema", "macd", "macd_histogram", "macd_signal", "rsi", "sdev", "tsi"],
+)
 
 
 @CASES
@@ -85,7 +92,7 @@ def test_cmf_values_do_not_depend_on_the_index(frame):
     np.testing.assert_allclose(cmf(frame, n=5).to_numpy(), cmf(reset, n=5).to_numpy())
 
 
-@pytest.mark.parametrize("name", ["ema", "sdev", "rsi", "macd", "double_smooth", "tsi"])
+@NAN_AWARE
 def test_nan_is_passed_through_not_filled_with_zero(name, frame):
     close = frame["close"].copy()
     close.iloc[10] = np.nan
@@ -97,7 +104,7 @@ def test_nan_is_passed_through_not_filled_with_zero(name, frame):
     np.testing.assert_allclose(from_series.to_numpy(), from_array, equal_nan=True)
 
 
-@pytest.mark.parametrize("name", ["ema", "rsi", "sdev", "macd", "double_smooth", "tsi"])
+@NAN_AWARE
 def test_result_does_not_share_memory_with_the_input(name, frame):
     close = frame["close"]
     before = close.copy()

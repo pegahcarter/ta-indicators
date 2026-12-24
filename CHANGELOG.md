@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Added
+
+* `macd_signal` returns the signal line of `macd`, and `macd_histogram` returns the MACD
+  line minus the signal line. `macd` returns the same values as before.
+
 ### Fixed
 
 * The legend of the `Bollinger` chart names the moving average and the bands. It showed

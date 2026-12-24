@@ -4,8 +4,8 @@ import numpy as np
 import pandas as pd
 
 from ta_indicators.indicators import (
-    Bollinger, Ichimoku, Renko, atr, cmf, ema, macd, rolling, rsi, sdev, sma,
-    td_sequential, tsi,
+    Bollinger, Ichimoku, Renko, atr, cmf, ema, macd, macd_histogram,
+    macd_signal, rolling, rsi, sdev, sma, td_sequential, tsi,
 )
 from ta_indicators.utils import crossover, group_candles, parse_dates
 from ta_indicators.utils.ohlcv import OHLCV
@@ -25,6 +25,8 @@ s6: pd.Series = rolling(series, n=5, fn="max")
 s7: pd.Series = sdev(series)
 s8: pd.Series = td_sequential(series)
 s9: pd.Series = tsi(series)
+s10: pd.Series = macd_signal(series)
+a3: np.ndarray = macd_histogram(array, signal=9)
 idx: np.ndarray = crossover(series, series)
 grouped: pd.DataFrame = group_candles(df, n=4)
 dates: pd.Series = parse_dates(df["date"])

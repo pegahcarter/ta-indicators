@@ -11,6 +11,8 @@ from .double_smooth import *
 from .ema import *
 from .ichimoku import *
 from .macd import *
+from .macd_histogram import *
+from .macd_signal import *
 from .mmo import *
 from .renko import *
 from .roc import *

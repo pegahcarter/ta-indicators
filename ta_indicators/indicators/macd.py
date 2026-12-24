@@ -2,11 +2,15 @@
 # -*- coding: utf-8; py-indent-offset:4 -*-
 from __future__ import absolute_import, annotations, division, print_function, unicode_literals
 
+from typing import Callable
+
 from ta_indicators._typing import Array
 
 from ta_indicators.wrappers import series_in_series_out
 
 from .ema import ema_values
+
+import numpy as np
 
 
 @series_in_series_out
@@ -20,7 +24,8 @@ def macd(src: Array, slow: int = 25, fast: int = 13) -> Array:
             that are common elsewhere.
 
     Returns:
-        The MACD line, a Series on the index of ``src`` for Series input.
+        The MACD line, a Series on the index of ``src`` for Series input. See
+        ``macd_signal`` for its signal line and ``macd_histogram`` for the difference.
 
     Example:
         >>> import pandas as pd
@@ -36,3 +41,7 @@ def macd(src: Array, slow: int = 25, fast: int = 13) -> Array:
     _macd = ema_fast - ema_slow
 
     return _macd
+
+
+# The undecorated macd, for functions that wrap their own result
+macd_values: Callable[..., np.ndarray] = macd.__wrapped__  # type: ignore[attr-defined]
