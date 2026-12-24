@@ -118,12 +118,13 @@ df.head()
 | 3 | 2019:01:01 03:00:00 | 3716.98 | 3732.00 | 3696.14 | 3699.95 | 955.879034 |
 | 4 | 2019:01:01 04:00:00 | 3699.96 | 3717.11 | 3698.00 | 3713.07 | 534.113945 |
 
+The charts below use `interval=24`, which groups every 24 of these candles into one.
 
 #### Bollinger Bands
 ```python
 from ta_indicators.indicators.bollinger import Bollinger
 
-b = Bollinger(df)
+b = Bollinger(df.tail(24 * 120), interval=24)  # the last 120 grouped candles
 b.build(n=20, ndev=2)
 
 b.plot()
@@ -135,7 +136,7 @@ b.plot()
 ```python
 from ta_indicators.indicators.ichimoku import Ichimoku
 
-i = Ichimoku(df)
+i = Ichimoku(df, interval=24)
 i.build(20, 60, 120, 30)
 
 i.plot()
@@ -148,7 +149,7 @@ i.plot()
 ```python
 from ta_indicators.indicators.renko import Renko
 
-r = Renko(df)
+r = Renko(df, interval=24)
 r.set_brick_size(auto=True, atr_interval=2)
 r.build()
 

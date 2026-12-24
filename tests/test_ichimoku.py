@@ -1,3 +1,4 @@
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -48,6 +49,15 @@ def test_chikou_is_close_shifted_back(btc):
 
 
 def test_readme_example_plots(btc):
-    i = Ichimoku(btc)
+    i = Ichimoku(btc, interval=24)
     i.build(TENKAN, KIJUN, SENKOU_B, DISPLACEMENT)
     i.plot()
+
+
+def test_cloud_is_drawn_behind_the_candles(btc):
+    build(btc.tail(200)).plot()
+
+    ax = plt.gca()
+    clouds = [collection.get_zorder() for collection in ax.collections]
+    assert len(clouds) == 2
+    assert max(clouds) < min(patch.get_zorder() for patch in ax.patches)

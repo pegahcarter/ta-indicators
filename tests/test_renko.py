@@ -9,7 +9,7 @@ from test_atr import reference_atr
 
 
 def test_readme_example_plots(btc):
-    r = Renko(btc)
+    r = Renko(btc, interval=24)
     r.set_brick_size(auto=True, atr_interval=2)
     r.build()
     r.plot()
