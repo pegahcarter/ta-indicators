@@ -29,8 +29,8 @@ what it returns. Use them when you write your own indicator.
 * `@series_in_series_out`: Return the result as a `pd.Series` on the index of the first
   argument when that is a `pd.Series` or DataFrame and the result has one value per row,
   and as an `np.array` otherwise.  Arguments are passed through unchanged, so `NaN` is not
-  filled as `@pd_series_to_np_array` does.  `ema`, `rsi`, `sdev`, `macd`, `double_smooth`,
-  `tsi` and `cmf` use it.
+  filled as `@pd_series_to_np_array` does.  `ema`, `rsi`, `sdev`, `macd`, `macd_signal`,
+  `macd_histogram`, `double_smooth`, `tsi` and `cmf` use it.
 
   ```python
   from ta_indicators.wrappers import series_in_series_out

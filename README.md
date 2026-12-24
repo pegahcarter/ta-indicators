@@ -113,6 +113,8 @@ that many candles into one.
 * `double_smooth(src, slow=25, fast=13)`: The smoothed value of two EMAs
 * `ema(src, n=2)`: exponential moving average for a list of `src` across `n` periods
 * `macd(src, slow=25, fast=13)`: moving average convergence/divergence of `src`
+* `macd_histogram(src, slow=25, fast=13, signal=9)`: MACD line minus its signal line
+* `macd_signal(src, slow=25, fast=13, signal=9)`: signal line, an EMA of the MACD line across `signal` periods
 * `mmo(src, n=2)`: Murrey Math oscillator of `src`
 * `roc(src, n=2)`: rate of change of `src` across `n` periods
 * `rolling(src, n=2, fn=None, axis=1)`: rolling `sum`, `mean`, `max`, or `min` of `src` across `n` periods (`axis` is unused)
