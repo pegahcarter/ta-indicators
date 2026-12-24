@@ -181,6 +181,7 @@ class Ichimoku:
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%y"))
         plt.xticks(rotation=45)
 
+        # zorder 0 keeps the cloud behind the candles
         plt.fill_between(
             x,
             self.ichimoku["senkou_a"],
@@ -188,6 +189,7 @@ class Ichimoku:
             where=self.ichimoku["senkou_a"] >= self.ichimoku["senkou_b"],
             facecolor="limegreen",
             interpolate=True,
+            zorder=0,
         )
         plt.fill_between(
             x,
@@ -196,5 +198,6 @@ class Ichimoku:
             where=self.ichimoku["senkou_a"] <= self.ichimoku["senkou_b"],
             facecolor="salmon",
             interpolate=True,
+            zorder=0,
         )
         return plt.show()
