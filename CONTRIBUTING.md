@@ -65,6 +65,13 @@ python benchmarks/benchmark.py --charts benchmarks/img
 
 Timings vary from run to run, so say which rows moved between runs, as the README does.
 
+If a change affects a chart, or a chart example in the README, draw the images in `img`
+again and look at them:
+
+```bash
+python img/render.py
+```
+
 ## Commits and pull requests
 
 * Open pull requests against `master`, from a branch of your own.

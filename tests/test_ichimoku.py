@@ -49,7 +49,7 @@ def test_chikou_is_close_shifted_back(btc):
 
 
 def test_readme_example_plots(btc):
-    i = Ichimoku(btc)
+    i = Ichimoku(btc, interval=24)
     i.build(TENKAN, KIJUN, SENKOU_B, DISPLACEMENT)
     i.plot()
 

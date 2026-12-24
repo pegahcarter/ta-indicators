@@ -18,7 +18,7 @@ def test_build_matches_pandas_rolling(btc):
 
 
 def test_readme_example_plots(btc):
-    b = Bollinger(btc)
+    b = Bollinger(btc.tail(24 * 120), interval=24)
     b.build(n=20, ndev=2)
     b.plot()
 
