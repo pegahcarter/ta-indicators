@@ -42,7 +42,7 @@ Indicators live in `ta_indicators/indicators`, one function per file, and are re
 * **Return the kind of array you are given.** A `pd.Series` in gives a `pd.Series` on the
   same index, and an array in gives an array. Use `@pd_series_to_np_array` when `NaN`
   should be read as 0, and `@series_in_series_out` when it should pass through
-  unchanged (see `ta_indicators/wrappers.py`). The test file `tests/test_return_types.py`
+  unchanged (see [docs/wrappers.md](docs/wrappers.md)). The test file `tests/test_return_types.py`
   checks this for every indicator, so add yours to its table.
 * **Annotate it** with the `Array` type variable from `ta_indicators/_typing.py`, and add a
   line for it to `tests/typing_usage.py`.
@@ -56,14 +56,15 @@ Indicators live in `ta_indicators/indicators`, one function per file, and are re
   `CHANGELOG.md` under an `Unreleased` heading at the top (add the heading if there is none). Say so there if a change alters what
   existing code gets back.
 
-If a change affects speed, rerun the benchmarks and update the README tables and the
-charts in `benchmarks/img`:
+If a change affects speed, rerun the benchmarks and update the tables in
+[docs/benchmarks.md](docs/benchmarks.md) and the charts in `benchmarks/img`. Update the
+Benchmarks summary in the README if it no longer holds:
 
 ```bash
 python benchmarks/benchmark.py --charts benchmarks/img
 ```
 
-Timings vary from run to run, so say which rows moved between runs, as the README does.
+Timings vary from run to run, so say which rows moved between runs, as that page does.
 
 If a change affects a chart, or a chart example in the README, draw the images in `img`
 again and look at them:
@@ -82,7 +83,8 @@ python img/render.py
   `style`. Add a short body only when the reason is not clear from the diff.
 * A bug found while doing something else belongs in its own issue and its own change.
 * Update the docs, comments and README text that describe what you changed, so nothing
-  is left saying the old thing.
+  is left saying the old thing. PyPI shows the README too, so its links and images need
+  full URLs.
 
 ## Releasing
 

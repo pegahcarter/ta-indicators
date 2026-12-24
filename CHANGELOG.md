@@ -78,8 +78,8 @@ Changes since 0.0.29, the last release published on PyPI, as `TAcharts`.
 * `rolling`, `sma`, `ema`, `rsi`, `roc`, `macd` and `atr` are computed in numpy and are
   faster than their pandas equivalents, except `ema` on a short Series, where building
   the result Series takes about 17 µs: on `btc.csv` it takes 1.05x the time of pandas,
-  and it is 3.3x faster at 1,000,000 rows. `sdev` still calls pandas. See the README
-  benchmarks.
+  and it is 3.3x faster at 1,000,000 rows. `sdev` still calls pandas. See the
+  [benchmarks](docs/benchmarks.md).
 
 ### Packaging
 
