@@ -35,3 +35,17 @@ def test_legend_names_the_average_and_the_bands_once(btc):
     ]
     average, band = legend.get_lines()
     assert (average.get_color(), band.get_color()) == ("orange", "blue")
+
+
+def test_average_is_drawn_from_the_first_full_window(btc):
+    n = 20
+    b = Bollinger(btc.tail(100))
+    built = b.build(n=n)["sma"].copy()
+    b.plot()
+
+    average = plt.gca().get_lines()[0].get_ydata()
+    assert np.isnan(average[: n - 1]).all()
+    np.testing.assert_array_equal(average[n - 1 :], built[n - 1 :])
+    # The chart leaves the zeros that build() returns in place
+    assert (built[: n - 1] == 0).all()
+    np.testing.assert_array_equal(b.bollinger["sma"], built)

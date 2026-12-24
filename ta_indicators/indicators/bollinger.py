@@ -10,6 +10,7 @@ from ta_indicators.utils.parse_dates import parse_dates
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from .sma import sma
@@ -102,12 +103,11 @@ class Bollinger:
         except:
             x = range(len(self.df))
 
-        plt.plot(
-            x,
-            self.bollinger["sma"],
-            color="orange",
-            label=f"{self.n}-period moving average",
-        )
+        # sma() leaves the values before the first full window as 0, which is not a price
+        average = self.bollinger["sma"].copy()
+        average.iloc[: self.n - 1] = np.nan
+
+        plt.plot(x, average, color="orange", label=f"{self.n}-period moving average")
         plt.plot(
             x,
             self.bollinger["h_band"],

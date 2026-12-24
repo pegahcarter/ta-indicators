@@ -6,6 +6,8 @@
 
 * The legend of the `Bollinger` chart names the moving average and the bands. It showed
   the letters of "20MA" as four separate entries.
+* The `Bollinger` chart draws the average from the first full window. It started at $0,
+  which flattened the prices. `build` still returns 0 for those rows.
 
 ## 1.0.1
 
