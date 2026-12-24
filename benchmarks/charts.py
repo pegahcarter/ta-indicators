@@ -1,4 +1,4 @@
-"""Render benchmark results as SVG bar charts for the README.
+"""Render benchmark results as SVG bar charts for docs/benchmarks.md.
 
 Each row compares one ta_indicators call with its pandas equivalent: two bars
 scaled to the slower of the pair, the time at the end of each bar, and a
