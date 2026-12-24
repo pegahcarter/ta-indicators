@@ -188,6 +188,10 @@ class Renko:
             prices = prices[-num_bricks:]
             directions = directions[-num_bricks:]
 
+        # Text takes its size when it is created, so set the sizes before the figure
+        plt.rc("axes", labelsize=20)
+        plt.rc("font", size=16)
+
         # Create `fig` and `ax`
         fig, ax = plt.subplots(1, figsize=(10, 5))
 
@@ -200,9 +204,6 @@ class Renko:
 
         # Add label to Y-axis
         ax.set_ylabel("Price ($)")
-
-        plt.rc("axes", labelsize=20)
-        plt.rc("font", size=16)
 
         # Setup X-axis
         x_min = 0

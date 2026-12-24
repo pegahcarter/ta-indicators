@@ -155,6 +155,10 @@ class Ichimoku:
         The cloud is green where ``senkou_a`` is above ``senkou_b`` and red where it
         is below. Call ``build`` first.
         """
+        # Text takes its size when it is created, so set the sizes before the figure
+        plt.rc("axes", labelsize=20)
+        plt.rc("font", size=18)
+
         fig, ax = plt.subplots(figsize=(30, 10))
 
         x: Any = self.df["date"]
@@ -172,8 +176,6 @@ class Ichimoku:
 
         fig.suptitle("Ichimoku", fontsize=30)
         plt.ylabel("BTC price ($)")
-        plt.rc("axes", labelsize=20)
-        plt.rc("font", size=18)
 
         ax.xaxis.set_major_locator(mdates.MonthLocator())
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%y"))

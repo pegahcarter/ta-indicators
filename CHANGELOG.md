@@ -8,6 +8,8 @@
   the letters of "20MA" as four separate entries.
 * The `Bollinger` chart draws the average from the first full window. It started at $0,
   which flattened the prices. `build` still returns 0 for those rows.
+* The first chart of a session has the same text sizes as the ones after it. Its labels
+  were smaller.
 
 ## 1.0.1
 

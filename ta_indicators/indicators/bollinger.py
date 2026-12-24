@@ -95,6 +95,10 @@ class Bollinger:
 
         Call ``build`` first.
         """
+        # Text takes its size when it is created, so set the sizes before the figure
+        plt.rc("axes", labelsize=20)
+        plt.rc("font", size=18)
+
         fig, ax = plt.subplots(1, figsize=(20, 10))
 
         x: Any
@@ -117,9 +121,6 @@ class Bollinger:
         plt.plot(x, self.bollinger["l_band"], color="blue")
 
         draw_candlesticks(ax, self.df)
-
-        plt.rc("axes", labelsize=20)
-        plt.rc("font", size=18)
 
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%y"))
         ax.xaxis.set_major_locator(mdates.MonthLocator())
