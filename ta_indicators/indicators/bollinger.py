@@ -102,11 +102,19 @@ class Bollinger:
         except:
             x = range(len(self.df))
 
-        plt.plot(x, self.bollinger["l_band"], color="blue", label=None)
-        plt.plot(x, self.bollinger["h_band"], color="blue", label=None)
         plt.plot(
-            x, self.bollinger["sma"], color="orange", label="Simple Moving Average"
+            x,
+            self.bollinger["sma"],
+            color="orange",
+            label=f"{self.n}-period moving average",
         )
+        plt.plot(
+            x,
+            self.bollinger["h_band"],
+            color="blue",
+            label=f"±{self.ndev:g} standard deviations",
+        )
+        plt.plot(x, self.bollinger["l_band"], color="blue")
 
         draw_candlesticks(ax, self.df)
 
@@ -119,6 +127,6 @@ class Bollinger:
 
         fig.suptitle("Bollinger Bands", fontsize=30)
         plt.ylabel("BTC price ($)")
-        plt.legend(f"{self.n}MA")
+        plt.legend()
 
         return plt.show()

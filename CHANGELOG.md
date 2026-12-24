@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+* The legend of the `Bollinger` chart names the moving average and the bands. It showed
+  the letters of "20MA" as four separate entries.
+
 ## 1.0.1
 
 ### Fixed
