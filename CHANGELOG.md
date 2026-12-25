@@ -20,6 +20,10 @@
   0.8 times as wide as the median gap between dates. Every body was 0.8 days wide, so
   candles shorter than a day overlapped
   ([#56](https://github.com/pegahcarter/ta-indicators/issues/56)).
+* `Ichimoku.build` drops the rows without a full window of every line. When the `tenkan` or
+  `kijun` window was longer than the `senkou_b` window, the lines could start with values
+  built from 0. A `tenkan` or `kijun` window longer than the data raises `AssertionError`,
+  as a `senkou_b` one does ([#57](https://github.com/pegahcarter/ta-indicators/issues/57)).
 
 ## 1.0.1
 
