@@ -24,6 +24,8 @@
   `kijun` window was longer than the `senkou_b` window, the lines could start with values
   built from 0. A `tenkan` or `kijun` window longer than the data raises `AssertionError`,
   as a `senkou_b` one does ([#57](https://github.com/pegahcarter/ta-indicators/issues/57)).
+* The `Renko` chart draws the first brick gray, because it has no direction. It was red, as
+  if the price had fallen ([#58](https://github.com/pegahcarter/ta-indicators/issues/58)).
 
 ## 1.0.1
 
