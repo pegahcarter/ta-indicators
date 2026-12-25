@@ -2,6 +2,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import pytest
+from matplotlib.colors import to_rgba
 
 from ta_indicators.indicators.renko import Renko
 
@@ -63,7 +64,7 @@ def test_signal_indices_drawn_on_chart(btc):
     assert any(list(line.get_xdata()) == [3, 3] for line in ax.lines)
 
 
-def bricks(closes, brick_size=10):
+def renko(closes, brick_size=10):
     df = pd.DataFrame(
         {
             "date": pd.date_range("2022-01-01", periods=len(closes), freq="h"),
@@ -75,7 +76,11 @@ def bricks(closes, brick_size=10):
     )
     r = Renko(df)
     r.set_brick_size(brick_size=brick_size, auto=False)
-    return r.build()
+    return r
+
+
+def bricks(closes):
+    return renko(closes).build()
 
 
 def test_partial_move_down_does_not_paint_brick():
@@ -84,11 +89,11 @@ def test_partial_move_down_does_not_paint_brick():
 
 
 def test_reversal_needs_two_full_bricks():
-    renko = bricks([100.0, 120.0, 105.0, 95.0, 80.0])
+    built = bricks([100.0, 120.0, 105.0, 95.0, 80.0])
 
-    assert renko["price"] == [100.0, 110.0, 120.0, 100.0, 90.0, 80.0]
+    assert built["price"] == [100.0, 110.0, 120.0, 100.0, 90.0, 80.0]
     # 105 is only 1.5 bricks below the 120 top; the reversal waits for 95
-    assert renko["index"] == [0, 1, 1, 3, 4, 4]
+    assert built["index"] == [0, 1, 1, 3, 4, 4]
 
 
 def test_no_brick_size_and_no_auto_raises(btc):
@@ -98,3 +103,16 @@ def test_no_brick_size_and_no_auto_raises(btc):
 
 def test_explicit_brick_size_is_used_as_given(btc):
     assert Renko(btc).set_brick_size(brick_size=25.0, auto=False) == 25.0
+
+
+@pytest.mark.parametrize(
+    "num_bricks, colors",
+    [(None, ["gray", "g", "g", "r", "r"]), (2, ["r", "r"])],
+)
+def test_bricks_are_colored_by_direction_and_the_first_is_gray(num_bricks, colors):
+    r = renko([100.0, 120.0, 90.0])
+    r.build()
+    r.plot(num_bricks=num_bricks)
+
+    got = [patch.get_facecolor() for patch in plt.gca().patches]
+    assert got == [to_rgba(color) for color in colors]

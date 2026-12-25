@@ -16,6 +16,16 @@
 * The first chart of a session has the same text sizes as the ones after it. Its labels
   were smaller.
 * The `Ichimoku` chart draws the cloud behind the candles. The cloud covered them.
+* `draw_candlesticks`, which the `Bollinger` and `Ichimoku` charts use, draws a candle body
+  0.8 times as wide as the median gap between dates. Every body was 0.8 days wide, so
+  candles shorter than a day overlapped
+  ([#56](https://github.com/pegahcarter/ta-indicators/issues/56)).
+* `Ichimoku.build` drops the rows without a full window of every line. When the `tenkan` or
+  `kijun` window was longer than the `senkou_b` window, the lines could start with values
+  built from 0. A `tenkan` or `kijun` window longer than the data raises `AssertionError`,
+  as a `senkou_b` one does ([#57](https://github.com/pegahcarter/ta-indicators/issues/57)).
+* The `Renko` chart draws the first brick gray, because it has no direction. It was red, as
+  if the price had fallen ([#58](https://github.com/pegahcarter/ta-indicators/issues/58)).
 
 ## 1.0.1
 

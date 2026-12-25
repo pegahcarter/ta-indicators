@@ -172,7 +172,8 @@ class Renko:
     ) -> None:
         """Show the bricks as a chart.
 
-        Green bricks are up and red are down. Call ``build`` first.
+        Green bricks are up and red are down. The first brick, which has no direction,
+        is gray. Call ``build`` first.
 
         Args:
             num_bricks: Show only the last this many bricks.
@@ -219,19 +220,15 @@ class Renko:
         for x, (price, direction) in enumerate(zip(prices, directions)):
 
             # Setting brick color and y-position
-            if direction == 1:
-                facecolor = "g"
-                y = price - brick_size
-            else:
-                facecolor = "r"
-                y = price
+            facecolor = {1: "g", -1: "r"}.get(direction, "gray")
+            y = price - brick_size if direction == 1 else price
 
             ax.add_patch(
                 patches.Rectangle(
                     (x + 1, y),
                     height=brick_size,
                     width=1,
-                    facecolor=facecolor,  # Either Green or Red
+                    facecolor=facecolor,
                 )  # end of patches.Rectangle
             )  # end of ax.add_patch
 

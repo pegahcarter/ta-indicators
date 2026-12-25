@@ -1,5 +1,8 @@
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
+import pytest
+from matplotlib.dates import date2num
 
 from ta_indicators.utils import draw_candlesticks
 
@@ -62,3 +65,37 @@ def test_does_not_modify_the_caller_frame():
     draw_candlesticks(ax, df)
 
     assert df["date"].tolist() == frame()["date"].tolist()
+
+
+def candles(dates):
+    return pd.DataFrame({"date": dates, "open": 1.0, "high": 3.0, "low": 0.5, "close": 2.0})
+
+
+@pytest.mark.parametrize(
+    "dates, gap",
+    [
+        (pd.date_range("2019-01-01", periods=5, freq="5min"), 5 / 1440),
+        (pd.date_range("2019-01-01", periods=5, freq="h"), 1 / 24),
+        (pd.date_range("2019-01-01", periods=5, freq="D"), 1),
+        (pd.date_range("2019-01-01", periods=5, freq="7D"), 7),
+        # Weekends leave wider gaps, and the order of the rows does not matter
+        (pd.bdate_range("2019-01-01", periods=10)[::-1], 1),
+        # A single date has no gap, so the body is as wide as a daily candle's
+        (pd.to_datetime(["2019-01-01"]), 1),
+        (pd.to_datetime(["2019-01-01", "2019-01-01"]), 1),
+    ],
+)
+def test_body_is_centred_and_0_8_of_the_usual_gap_wide(dates, gap):
+    _, ax = plt.subplots()
+
+    _, patches = draw_candlesticks(ax, candles(dates))
+
+    assert np.allclose([p.get_width() for p in patches], 0.8 * gap)
+    centres = [p.get_x() + p.get_width() / 2 for p in patches]
+    assert np.allclose(centres, date2num(dates), rtol=0, atol=1e-6)
+
+
+def test_no_candles_draws_nothing():
+    _, ax = plt.subplots()
+
+    assert draw_candlesticks(ax, candles(pd.to_datetime([]))) == ([], [])

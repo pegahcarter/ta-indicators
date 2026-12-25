@@ -78,7 +78,7 @@ class Ichimoku:
             self.ichimoku[key] = (high + low) / 2
         return
 
-    def _build_spans(self, senkou_b_interval: int, displacement: int) -> None:
+    def _build_spans(self, longest_interval: int, displacement: int) -> None:
         # Lines were built on the real candles; future rows have no value
         for key in ["tenkan", "kijun", "senkou_b"]:
             self.ichimoku[key] = self.ichimoku[key].reindex(self.df.index)
@@ -89,7 +89,7 @@ class Ichimoku:
         ).shift(displacement)
         self.ichimoku["senkou_b"] = self.ichimoku["senkou_b"].shift(displacement)
 
-        start = senkou_b_interval + displacement
+        start = longest_interval + displacement
         for indicator in ["tenkan", "kijun", "chikou", "senkou_a", "senkou_b"]:
             self.ichimoku[indicator] = self.ichimoku[indicator].iloc[start:]
 
@@ -120,16 +120,17 @@ class Ichimoku:
             forward) and ``chikou`` (the close, shifted backward). The dict is also
             kept as ``ichimoku``.
 
-            Rows without a full window are dropped: ``build`` replaces ``df`` with
-            the candles after the first ``senkou_b_interval + displacement`` rows,
-            plus ``displacement`` rows of future dates so the cloud can extend past
-            the last candle.
+            Rows without a full window are dropped: ``build`` removes the first rows
+            of ``df``, as many as the longest of the three windows plus
+            ``displacement``. It then adds ``displacement`` rows of future dates so
+            the cloud can extend past the last candle.
 
         Raises:
-            AssertionError: ``df`` has fewer than ``senkou_b_interval`` rows.
+            AssertionError: ``df`` has fewer rows than the longest window.
         """
 
-        self._validate_data(senkou_b_interval)
+        longest_interval = max(tenkan_interval, kijun_interval, senkou_b_interval)
+        self._validate_data(longest_interval)
 
         # Tenkan (conversion line) = (highest high + lowest low)/2 for the past x intervals
         # Kijun (base line) = (highest high + lowest low)/2 for the past x*3 intervals
@@ -143,9 +144,7 @@ class Ichimoku:
         # Chikou (lagging span) = Current closing price time-shifted backwards x*3 intervals
         # Senkou span A (leading span A) = (tenkan + kijun)/2 time-shifted forwards x*3 intervals
         # Senkou span B (leading span B) = senkou span B base, shifted forwards x*3 intervals
-        self._build_spans(
-            senkou_b_interval=senkou_b_interval, displacement=displacement
-        )
+        self._build_spans(longest_interval=longest_interval, displacement=displacement)
 
         return self.ichimoku
 
