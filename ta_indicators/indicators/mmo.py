@@ -4,12 +4,13 @@ from __future__ import absolute_import, annotations, division, print_function, u
 
 from ta_indicators._typing import Array
 
-from ta_indicators.wrappers import pd_series_to_np_array
+from ta_indicators.wrappers import _without_float_warnings, pd_series_to_np_array
 
 from .rolling import rolling
 
 
 @pd_series_to_np_array
+@_without_float_warnings
 def mmo(src: Array, n: int = 2) -> Array:
     """Murrey Math oscillator: where the price sits within its ``n``-period range.
 

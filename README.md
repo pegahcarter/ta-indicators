@@ -27,7 +27,7 @@ published as `TAcharts` and imported as `TAcharts`.
 from ta_indicators.utils.ohlcv import OHLCV
 from ta_indicators.indicators import sma, rsi, macd
 
-df = OHLCV().btc  # 1-hour BTC candles, downloaded on first use
+df = OHLCV().btc  # 1-hour BTC candles
 
 df["sma20"] = sma(df["close"], n=20)
 df["rsi14"] = rsi(df["close"], n=14)
@@ -47,7 +47,8 @@ so the results line up with `df` whatever its index. `cmf` takes the DataFrame a
 returns a `pd.Series` on its index.
 
 `OHLCV` provides sample data. `OHLCV().btc` holds 1-hour candles from 2019:01:01 00:00:00
-to 2019:11:28 23:00:00. The CSVs are downloaded on first use and cached in
+to 2019:11:28 23:00:00 and ships with the package. The other coins (`eth`, `ethusd`,
+`xrp`, `ltc`, `eos` and `ada`) are each downloaded when first read and cached in
 `~/.cache/ta_indicators/ohlcv` (or `$XDG_CACHE_HOME/ta_indicators/ohlcv`).
 
 ## Charts
@@ -121,7 +122,8 @@ that many candles into one.
 * `rsi(src, n=2)`: relative strength index of `src` across `n` periods
 * `sdev(src, n=2)`: standard deviation across n periods
 * `sma(src, n=2)`: simple moving average of `src` across `n` periods
-* `td_sequential(src, n=2)`: TD sequential of `src` across `n` periods
+* `td_sequential(src, n=2, signed=False)`: TD sequential of `src` across `n` periods. With
+  `signed=True` the count is negative while the price is below the one `n` periods earlier
 * `tsi(src, slow=25, fast=13)`: true strength indicator
 
 ### Utils

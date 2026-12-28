@@ -4,7 +4,7 @@ from __future__ import absolute_import, annotations, division, print_function, u
 
 from ta_indicators._typing import Array
 
-from ta_indicators.wrappers import series_in_series_out
+from ta_indicators.wrappers import _without_float_warnings, series_in_series_out
 
 from ._ewm import _ewm, _in_range
 
@@ -12,6 +12,7 @@ import numpy as np
 
 
 @series_in_series_out
+@_without_float_warnings
 def rsi(src: Array, n: int = 2) -> Array:
     """Relative strength index with Wilder smoothing, from 0 to 100.
 

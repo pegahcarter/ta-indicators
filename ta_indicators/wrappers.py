@@ -11,6 +11,20 @@ import numpy as np
 from ._typing import F
 
 
+def _without_float_warnings(fn: F) -> F:
+    """ Silence NumPy's divide-by-zero and invalid-value warnings while `fn` runs, and
+    leave the caller's settings as they were.  Each call gets its own np.errstate:
+    before NumPy 2 one instance holds a single saved state, which nested calls would
+    overwrite. """
+
+    @functools.wraps(fn)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        with np.errstate(divide="ignore", invalid="ignore"):
+            return fn(*args, **kwargs)
+
+    return cast(F, wrapper)
+
+
 def args_to_dtype(dtype: type) -> Callable[[F], F]:
     """ Convert the first positional argument (the data) to `dtype`.  Later
     positional arguments, such as window lengths, are passed through unchanged. """

@@ -58,7 +58,7 @@ typing = ["mypy", "pandas-stubs"]
 include = ["ta_indicators*"]
 
 [tool.setuptools.package-data]
-ta_indicators = ["py.typed"]
+ta_indicators = ["py.typed", "data/*.csv"]
 
 [tool.mypy]
 files = ["ta_indicators", "tests/typing_usage.py"]

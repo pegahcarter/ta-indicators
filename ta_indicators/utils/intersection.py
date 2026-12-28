@@ -4,7 +4,10 @@ from __future__ import absolute_import, annotations, division, print_function, u
 
 from typing import Tuple
 
+from ta_indicators.wrappers import _without_float_warnings
 
+
+@_without_float_warnings
 def intersection(a0: float, a1: float, b0: float, b1: float) -> Tuple[float, float]:
     """Where two straight lines cross, each running from x = 0 to x = 1.
 

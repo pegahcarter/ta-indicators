@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+### Added
+
+* `td_sequential` takes `signed=True`, which makes the count negative while the price is
+  below the one `n` periods earlier. Rising and falling prices give the same counts
+  without it ([#62](https://github.com/pegahcarter/ta-indicators/issues/62)).
+
+### Changed
+
+* `btc.csv` ships with the package, so `OHLCV().btc` and the default chart data work
+  offline. `OHLCV` loads each other coin when its attribute is first read. It downloaded
+  all seven coins (7.3 MB) when it was created, and failed if any download did
+  ([#63](https://github.com/pegahcarter/ta-indicators/issues/63)).
+
 ### Fixed
 
 * `rsi` seeds the average gain and loss with the means over the first `n` price changes, as
@@ -9,6 +22,12 @@
   first values of a 14-period RSI by about 2 points, fading over about 100 rows. The first
   `n` values are `NaN`. They held the RSI of the seed, which used later prices
   ([#61](https://github.com/pegahcarter/ta-indicators/issues/61)).
+* `td_sequential` returns one 0 per row when the data has `n` rows or fewer. It returned
+  `n + 1` values ([#66](https://github.com/pegahcarter/ta-indicators/issues/66)).
+* Importing `ta_indicators` leaves NumPy's warning settings alone. It turned off divide and
+  invalid-value warnings for the whole program. The indicators still give `NaN` or `inf`
+  without a warning where they divide by zero, and your own code warns again
+  ([#64](https://github.com/pegahcarter/ta-indicators/issues/64)).
 
 ## 1.1.0
 

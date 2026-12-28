@@ -12,8 +12,7 @@ def demo_df(url: Optional[str] = None) -> pd.DataFrame:
     """Return BTC's 1-hour OHLCV data from 2019, or the CSV at ``url``.
 
     Args:
-        url: A path or URL of a CSV to read instead. ``None`` gives the bundled data,
-            downloaded on first use (see ``load_ohlcv``).
+        url: A path or URL of a CSV to read instead. ``None`` gives the bundled data.
 
     Returns:
         The candles as a DataFrame.
