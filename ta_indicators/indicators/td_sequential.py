@@ -10,20 +10,18 @@ import numpy as np
 
 
 @pd_series_to_np_array
-def td_sequential(src: Array, n: int = 2, signed: bool = False) -> Array:
+def td_sequential(src: Array, n: int = 2) -> Array:
     """A run-length count of how long each price has stayed above or below the price
     ``n`` periods earlier.
 
     Each price is compared with the one ``n`` periods before it. The count adds 1 for
     every period the comparison keeps the same result and restarts at 1 when it
-    changes. It does not stop at 9 or include DeMark's countdown phase.
+    changes. It is positive while the price is at or above the earlier one and negative
+    while it is below. It does not stop at 9 or include DeMark's countdown phase.
 
     Args:
         src: Prices, as a Series or an array.
         n: Periods between the two prices compared.
-        signed: If true, the count is negative while the price is below the one ``n``
-            periods earlier, and positive while it is at or above it. If false, both
-            count up from 1.
 
     Returns:
         The count, a Series on the index of ``src`` for Series input. The first ``n``
@@ -35,7 +33,7 @@ def td_sequential(src: Array, n: int = 2, signed: bool = False) -> Array:
         >>> s = pd.Series([1.0, 2.0, 4.0, 3.0, 5.0, 8.0])
         >>> td_sequential(s, n=2).tolist()
         [0, 0, 1, 2, 3, 4]
-        >>> td_sequential(-s, n=2, signed=True).tolist()
+        >>> td_sequential(-s, n=2).tolist()
         [0, 0, -1, -2, -3, -4]
     """
 
@@ -55,7 +53,6 @@ def td_sequential(src: Array, n: int = 2, signed: bool = False) -> Array:
             _td_sequential.append(1)
 
     counts = np.array(_td_sequential)
-    if signed:
-        counts[n:][old_gt_new] *= -1
+    counts[n:][old_gt_new] *= -1
 
     return counts  # type: ignore[return-value]

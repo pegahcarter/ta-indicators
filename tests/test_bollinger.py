@@ -12,9 +12,9 @@ def test_build_matches_pandas_rolling(btc):
     mean = btc["close"].rolling(n).mean()
     std = btc["close"].rolling(n).std()
 
-    assert np.allclose(bands["sma"][n - 1 :], mean[n - 1 :])
-    assert np.allclose(bands["h_band"][n - 1 :], (mean + ndev * std)[n - 1 :])
-    assert np.allclose(bands["l_band"][n - 1 :], (mean - ndev * std)[n - 1 :])
+    np.testing.assert_allclose(bands["sma"], mean)
+    np.testing.assert_allclose(bands["h_band"], mean + ndev * std)
+    np.testing.assert_allclose(bands["l_band"], mean - ndev * std)
 
 
 def test_readme_example_plots(btc):
@@ -40,12 +40,9 @@ def test_legend_names_the_average_and_the_bands_once(btc):
 def test_average_is_drawn_from_the_first_full_window(btc):
     n = 20
     b = Bollinger(btc.tail(100))
-    built = b.build(n=n)["sma"].copy()
+    built = b.build(n=n)["sma"]
     b.plot()
 
     average = plt.gca().get_lines()[0].get_ydata()
     assert np.isnan(average[: n - 1]).all()
-    np.testing.assert_array_equal(average[n - 1 :], built[n - 1 :])
-    # The chart leaves the zeros that build() returns in place
-    assert (built[: n - 1] == 0).all()
-    np.testing.assert_array_equal(b.bollinger["sma"], built)
+    np.testing.assert_array_equal(average, built)

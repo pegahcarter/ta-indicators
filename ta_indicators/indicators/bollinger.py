@@ -10,7 +10,6 @@ from ta_indicators.utils.parse_dates import parse_dates
 
 import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
-import numpy as np
 import pandas as pd
 
 from .sma import sma
@@ -68,8 +67,8 @@ class Bollinger:
         Returns:
             A dict of Series on the index of ``df``: ``sma`` (the simple moving
             average), ``h_band`` (average plus ``ndev`` standard deviations) and
-            ``l_band`` (average minus). The first ``n - 1`` values of ``sma`` are 0
-            and of the bands are ``NaN``. The dict is also kept as ``bollinger``.
+            ``l_band`` (average minus). The first ``n - 1`` values of all
+            three are ``NaN``. The dict is also kept as ``bollinger``.
 
         Raises:
             AssertionError: ``df`` has fewer than ``n`` rows.
@@ -107,11 +106,12 @@ class Bollinger:
         except:
             x = range(len(self.df))
 
-        # sma() leaves the values before the first full window as 0, which is not a price
-        average = self.bollinger["sma"].copy()
-        average.iloc[: self.n - 1] = np.nan
-
-        plt.plot(x, average, color="orange", label=f"{self.n}-period moving average")
+        plt.plot(
+            x,
+            self.bollinger["sma"],
+            color="orange",
+            label=f"{self.n}-period moving average",
+        )
         plt.plot(
             x,
             self.bollinger["h_band"],

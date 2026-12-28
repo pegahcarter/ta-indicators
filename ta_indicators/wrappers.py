@@ -41,6 +41,13 @@ def args_to_dtype(dtype: type) -> Callable[[F], F]:
     return format_args
 
 
+def _has_nan(arr: np.ndarray) -> bool:
+    """ True if a float array holds a NaN.  Every product is >= 0 or NaN, so the dot
+    product is NaN only if an element is. """
+
+    return bool(np.isnan(np.dot(arr, arr)))
+
+
 def _series_to_array(series: pd.Series) -> np.ndarray:
     """ The Series as a numpy.array with NaN filled as 0.  A numeric Series without
     NaN is returned without a copy, so the array may share the Series' memory. """
@@ -48,8 +55,7 @@ def _series_to_array(series: pd.Series) -> np.ndarray:
     arr = series.to_numpy()
     if arr.dtype.kind in "biu":
         return arr
-    # Every product is >= 0 or NaN, so the dot product is NaN only if an element is
-    if arr.dtype.kind == "f" and not np.isnan(np.dot(arr, arr)):
+    if arr.dtype.kind == "f" and not _has_nan(arr):
         return arr
     return series.fillna(0).to_numpy()
 
