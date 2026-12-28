@@ -16,7 +16,8 @@ pip install -r requirements.txt
 ```
 
 This installs the package in editable mode with the test dependencies. Nothing else is
-needed to run the tests: the sample data is read from the `ohlcv` folder.
+needed to run the tests: the sample data is read from the `ohlcv` folder. The package ships
+a copy of `ohlcv/btc.csv` in `ta_indicators/data`, so change both together.
 
 ## Check your change
 

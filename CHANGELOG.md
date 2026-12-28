@@ -8,6 +8,13 @@
   below the one `n` periods earlier. Rising and falling prices give the same counts
   without it ([#62](https://github.com/pegahcarter/ta-indicators/issues/62)).
 
+### Changed
+
+* `btc.csv` ships with the package, so `OHLCV().btc` and the default chart data work
+  offline. `OHLCV` loads each other coin when its attribute is first read. It downloaded
+  all seven coins (7.3 MB) when it was created, and failed if any download did
+  ([#63](https://github.com/pegahcarter/ta-indicators/issues/63)).
+
 ### Fixed
 
 * `rsi` seeds the average gain and loss with the means over the first `n` price changes, as
