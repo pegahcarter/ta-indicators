@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ta-indicators"
 version = "1.2.0"
-description = "Optimized technical analysis for Python: indicators, charts and sample data in one install"
+description = "Optimized technical analysis for Python: indicators, charts and sample data"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
