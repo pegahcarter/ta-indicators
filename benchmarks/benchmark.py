@@ -198,14 +198,14 @@ def dataset_label(name, df, sep=None):
     return f"{name}{sep}{rows}" if sep else f"{name} ({rows})"
 
 
-def write_charts(directory, slug, title, results, repeat):
+def write_charts(directory, slug, title, results, repeat, statistic="Median", **options):
     os.makedirs(directory, exist_ok=True)
     repeats = f"{repeat} timeit repeat{'' if repeat == 1 else 's'}"
-    footer = f"Median of {repeats} · {versions()} · {cpu_name()}"
+    footer = f"{statistic} of {repeats} · {versions()} · {cpu_name()}"
     for theme in charts.THEMES:
         path = os.path.join(directory, f"{slug}-{theme}.svg")
         with open(path, "w", encoding="utf-8") as f:
-            f.write(charts.render(title, results, footer, fmt, theme))
+            f.write(charts.render(title, results, footer, fmt, theme, **options))
 
 
 def main():

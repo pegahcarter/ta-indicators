@@ -196,19 +196,30 @@ prices, and `ta_indicators` from the first price.
 
 ## Benchmarks
 
-Time per call on 100,000 rows:
+Time per call on 100,000 rows, against two similar Python packages. Shorter bars are faster,
+and each indicator has its own scale. The badge compares with the faster of the other two.
 
-| function | ta-indicators | ta | pandas-ta-classic | TA-Lib |
-|---|---:|---:|---:|---:|
-| sma | 408 µs | 672 µs | 677 µs | 137 µs |
-| ema | 517 µs | 571 µs | 859 µs | 137 µs |
-| rsi | 1.3 ms | 3.66 ms | 4.96 ms | 293 µs |
-| atr | 804 µs | 183 ms | 1.9 ms | 146 µs |
-| roc | 89.3 µs | 266 µs | 282 µs | 121 µs |
-| macd | 4.29 ms | 1.89 ms | 58 ms | 246 µs |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pegahcarter/ta-indicators/master/benchmarks/img/peers-synthetic-dark.svg">
+  <img alt="Bar chart of ta-indicators, ta and pandas-ta-classic on 100,000 rows, best time per call" src="https://raw.githubusercontent.com/pegahcarter/ta-indicators/master/benchmarks/img/peers-synthetic-light.svg">
+</picture>
 
-`macd` is all three lines, from `macd`, `macd_signal` and `macd_histogram`. TA-Lib runs
-compiled C. The other three are written in Python on top of NumPy and pandas.
+<details>
+<summary>Exact times</summary>
+
+| | ta-indicators | `ta` | `pandas-ta-classic` |
+|---|---:|---:|---:|
+| SMA | 408 µs | 672 µs | 677 µs |
+| EMA | 517 µs | 571 µs | 859 µs |
+| RSI | 1.3 ms | 3.66 ms | 4.96 ms |
+| ATR | 804 µs | 183 ms | 1.9 ms |
+| ROC | 89.3 µs | 266 µs | 282 µs |
+| MACD, all three lines | 4.29 ms | 1.89 ms | 58 ms |
+
+</details>
+
+The MACD row calls `macd`, `macd_signal` and `macd_histogram`, which each compute the line
+again. The [quick start](#quick-start) shows how to compute it once.
 
 See [all the times, charts and analysis](https://github.com/pegahcarter/ta-indicators/blob/master/docs/benchmarks.md),
 which also compares each indicator with plain pandas.

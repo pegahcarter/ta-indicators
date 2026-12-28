@@ -107,8 +107,21 @@ installed, so the script turns that off to time its own code. To rerun it:
 
 ```bash
 pip install TA-Lib ta pandas-ta-classic
-python benchmarks/peers.py --repeat 3
+python benchmarks/peers.py --repeat 3 --charts benchmarks/img
 ```
+
+The charts show the three Python packages, and the tables add TA-Lib. Each indicator has its
+own scale, and the badge compares with the faster of the other two.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pegahcarter/ta-indicators/master/benchmarks/img/peers-btc-dark.svg">
+  <img alt="Bar chart of ta-indicators, ta and pandas-ta-classic on btc.csv (7,940 rows), best time per call" src="https://raw.githubusercontent.com/pegahcarter/ta-indicators/master/benchmarks/img/peers-btc-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/pegahcarter/ta-indicators/master/benchmarks/img/peers-synthetic-dark.svg">
+  <img alt="Bar chart of ta-indicators, ta and pandas-ta-classic on 100,000 rows, best time per call" src="https://raw.githubusercontent.com/pegahcarter/ta-indicators/master/benchmarks/img/peers-synthetic-light.svg">
+</picture>
 
 btc.csv (7,940 rows), best time per call:
 

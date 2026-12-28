@@ -66,7 +66,7 @@ Benchmarks summary in the README if it no longer holds:
 
 ```bash
 python benchmarks/benchmark.py --charts benchmarks/img
-python benchmarks/peers.py --repeat 3  # needs TA-Lib, ta and pandas-ta-classic
+python benchmarks/peers.py --repeat 3 --charts benchmarks/img  # needs TA-Lib, ta and pandas-ta-classic
 ```
 
 Timings vary from run to run, so say which rows moved between runs, as that page does.

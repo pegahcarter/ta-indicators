@@ -8,7 +8,8 @@ Run from the repository root:
 
 Every library gets the same Series and periods, and each time is the best of --repeat
 timeit runs. pandas-ta-classic runs its own Python code (talib=False), because it calls
-TA-Lib when that is installed.
+TA-Lib when that is installed. With --charts, the times of the Python packages are also
+drawn as SVG bar charts (see charts.py).
 """
 import argparse
 import importlib.metadata
@@ -21,14 +22,19 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 import pandas_ta_classic as pta
 import talib
-from benchmark import dataset_label, fmt, load_btc, machine, synthetic
+from benchmark import dataset_label, fmt, load_btc, machine, synthetic, write_charts
 from ta.momentum import ROCIndicator, RSIIndicator
 from ta.trend import MACD, EMAIndicator, SMAIndicator
 from ta.volatility import AverageTrueRange
 
 import ta_indicators
 
-PACKAGES = ["ta-indicators", "ta", "pandas-ta-classic", "TA-Lib"]
+PYTHON_PACKAGES = ["ta-indicators", "ta", "pandas-ta-classic"]
+PACKAGES = PYTHON_PACKAGES + ["TA-Lib"]
+DESCRIPTIONS = {
+    "sma": "20 periods", "ema": "20 periods", "rsi": "14 periods", "atr": "14 periods",
+    "roc": "10 periods", "macd": "line, signal and histogram",
+}
 
 
 def cases(df):
@@ -59,21 +65,38 @@ def best_time(fn, repeat):
     return min(timer.repeat(repeat, number)) / number
 
 
+def draw(directory, slug, title, times, repeat):
+    """times: {function: seconds for each of PACKAGES}"""
+    rows = [
+        (case.upper(), DESCRIPTIONS[case], *seconds[: len(PYTHON_PACKAGES)])
+        for case, seconds in times.items()
+    ]
+    write_charts(directory, f"peers-{slug}", title, rows, repeat, statistic="Best",
+                 names=PYTHON_PACKAGES, measure="best time per call")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--rows", type=int, default=100_000)
     parser.add_argument("--repeat", type=int, default=5)
+    parser.add_argument("--charts", metavar="DIR",
+                        help="also write peers-<dataset>-light.svg and -dark.svg to DIR")
     args = parser.parse_args()
     warnings.simplefilter("ignore")
 
     print(machine())
     print(", ".join(f"{name} {importlib.metadata.version(name)}" for name in PACKAGES[1:]))
-    for name, df in (("btc.csv", load_btc()), (None, synthetic(args.rows))):
+    datasets = [("btc", "btc.csv", load_btc()), ("synthetic", None, synthetic(args.rows))]
+    for slug, name, df in datasets:
         print(f"\n{dataset_label(name, df)}, best time per call:\n")
         print("| function | " + " | ".join(PACKAGES) + " |")
         print("|---|" + "---:|" * len(PACKAGES))
+        times = {}
         for case, calls in cases(df).items():
-            print(f"| {case} | " + " | ".join(fmt(best_time(fn, args.repeat)) for fn in calls) + " |")
+            times[case] = [best_time(fn, args.repeat) for fn in calls]
+            print(f"| {case} | " + " | ".join(map(fmt, times[case])) + " |")
+        if args.charts:
+            draw(args.charts, slug, dataset_label(name, df, " · "), times, args.repeat)
 
 
 if __name__ == "__main__":
