@@ -32,33 +32,33 @@ btc.csv (7,940 rows), median time per call:
 
 | function | ta_indicators | pandas | ta_indicators / pandas |
 |---|---:|---:|---:|
-| sma | 39.7 µs | 77.6 µs | 0.51x |
-| rolling sum | 36.5 µs | 77.3 µs | 0.47x |
-| rolling mean | 39.2 µs | 78.1 µs | 0.50x |
-| rolling max | 57.2 µs | 113 µs | 0.51x |
-| rolling min | 57.1 µs | 111 µs | 0.51x |
-| ema | 66.4 µs | 63.2 µs | 1.05x |
-| sdev | 124 µs | 122 µs | 1.01x |
-| atr | 85.4 µs | 286 µs | 0.30x |
-| roc | 15 µs | 66.9 µs | 0.22x |
-| rsi | 148 µs | 226 µs | 0.65x |
-| macd | 119 µs | 160 µs | 0.74x |
+| sma | 50.9 µs | 78.3 µs | 0.65x |
+| rolling sum | 44.8 µs | 77.2 µs | 0.58x |
+| rolling mean | 48.7 µs | 78.3 µs | 0.62x |
+| rolling max | 66.4 µs | 116 µs | 0.57x |
+| rolling min | 66.5 µs | 110 µs | 0.60x |
+| ema | 72 µs | 64 µs | 1.13x |
+| sdev | 131 µs | 124 µs | 1.06x |
+| atr | 118 µs | 361 µs | 0.33x |
+| roc | 23.7 µs | 66.5 µs | 0.36x |
+| rsi | 169 µs | 226 µs | 0.75x |
+| macd | 129 µs | 160 µs | 0.80x |
 
 1,000,000 rows, median time per call:
 
 | function | ta_indicators | pandas | ta_indicators / pandas |
 |---|---:|---:|---:|
-| sma | 7.31 ms | 9.65 ms | 0.76x |
-| rolling sum | 6.78 ms | 9.54 ms | 0.71x |
-| rolling mean | 7.45 ms | 9.66 ms | 0.77x |
-| rolling max | 8.9 ms | 21.4 ms | 0.42x |
-| rolling min | 8.11 ms | 21 ms | 0.39x |
-| ema | 2.91 ms | 9.58 ms | 0.30x |
-| sdev | 16.8 ms | 16.9 ms | 1.00x |
-| atr | 21.4 ms | 23.1 ms | 0.92x |
-| roc | 1.45 ms | 1.75 ms | 0.83x |
-| rsi | 10.8 ms | 28.5 ms | 0.38x |
-| macd | 6.96 ms | 12.6 ms | 0.55x |
+| sma | 6.54 ms | 10.4 ms | 0.63x |
+| rolling sum | 7.61 ms | 10.6 ms | 0.72x |
+| rolling mean | 11.2 ms | 10.6 ms | 1.06x |
+| rolling max | 8.78 ms | 21.9 ms | 0.40x |
+| rolling min | 8.79 ms | 21.8 ms | 0.40x |
+| ema | 3.83 ms | 9.4 ms | 0.41x |
+| sdev | 16.9 ms | 16.9 ms | 1.00x |
+| atr | 15.8 ms | 23.6 ms | 0.67x |
+| roc | 1.15 ms | 5.04 ms | 0.23x |
+| rsi | 17.3 ms | 31.1 ms | 0.56x |
+| macd | 11.5 ms | 16.4 ms | 0.70x |
 
 </details>
 
@@ -68,48 +68,94 @@ Wrapper overhead on `close` as a pd.Series, median time per call:
 
 | call | btc.csv (7,940 rows) | 1,000,000 rows |
 |---|---:|---:|
-| `@pd_series_to_np_array` (identity function) | 9.57 µs | 267 µs |
-| `@args_to_dtype(np.array)` (identity function) | 4.11 µs | 271 µs |
-| `sma(series)` | 39.7 µs | 4.34 ms |
-| `sma.__wrapped__(ndarray)` (no conversion) | 29.9 µs | 4.03 ms |
+| `@pd_series_to_np_array` (identity function) | 9.69 µs | 275 µs |
+| `@args_to_dtype(np.array)` (identity function) | 4.04 µs | 264 µs |
+| `sma(series)` | 48 µs | 6.1 ms |
+| `sma.__wrapped__(ndarray)` (no conversion) | 31 µs | 7.62 ms |
 
 ## What the numbers show
 
 * `rolling(fn="sum")` and `rolling(fn="mean")`, and `sma` built on them, use a numpy
-  cumulative sum and are about 2x faster than pandas on `btc.csv` and 1.3x to 1.4x
-  faster at 1,000,000 rows.  `atr`, which also uses it, is 3.3x and 1.1x faster.
+  cumulative sum and are 1.5x to 1.7x faster than pandas on `btc.csv`.  At 1,000,000 rows
+  their times vary too much between runs to say which is faster.
 * `rolling` max and min take each window's extreme from one prefix and one suffix scan
   over blocks of `n` (van Herk/Gil-Werman), which is O(n) whatever the window.  They are
-  about 2x faster on `btc.csv` and 2.4x to 2.6x faster at 1,000,000 rows.
-* `ema`, `rsi` and `macd` solve the smoothing recurrence in blocks of numpy operations.
-  `ema` is 1.05x slower than pandas on `btc.csv` and 3.3x faster at 1,000,000 rows,
-  `rsi` is 1.5x and 2.6x faster, and `macd` 1.35x and 1.8x.  `ema` returns a
-  `pd.Series` on the input's index, as pandas' `ewm(...).mean()` does.  Building that
-  Series added about 17 µs to a call that took 50 µs when it returned an array, which
-  is the difference from pandas on `btc.csv`.  `ema` still passes input that holds `NaN`
-  or `inf` to pandas, because pandas skips `NaN` when it weights the average.
-* `roc` is 4.5x faster on `btc.csv` and 1.2x faster at 1,000,000 rows.
-* `sdev` still calls pandas and runs at its speed.  A numpy version built from
+  about 1.7x faster on `btc.csv` and 2.5x faster at 1,000,000 rows.
+* `ema`, `rsi`, `atr` and `macd` solve the smoothing recurrence in blocks of numpy
+  operations.  `ema` is 1.13x slower than pandas on `btc.csv` and 2.5x faster at 1,000,000
+  rows, `rsi` is 1.3x and 1.8x faster, `atr` 3.1x and 1.5x, and `macd` 1.2x and 1.4x.
+  `ema` passes input that holds `NaN` or `inf` to pandas, because pandas skips `NaN` when
+  it weights the average.
+* The smoothing uses `einsum` for its dot products, which stays on one thread.  numpy's
+  `dot` spreads them across threads, and `macd` on 1,000,000 rows then took from 14 to 59 ms
+  in five separate processes, against 12 to 16 ms with `einsum`.
+* `roc` is 2.8x faster on `btc.csv` and 4.4x faster at 1,000,000 rows.
+* `sdev` still calls pandas and runs at about its speed.  A numpy version built from
   cumulative sums was no faster at 1,000,000 rows, so it was not kept.
 * `@pd_series_to_np_array` passes a Series without `NaN` to the function without
   copying it.  The identity function returns its input, so the wrapper copies the
-  result before wrapping it, and at 1,000,000 rows that copy is most of the 267 µs.
-  For `sma`, the conversion and re-wrapping take about a quarter of the call on
-  `btc.csv` and about 7% at 1,000,000 rows.
+  result before wrapping it, and at 1,000,000 rows that copy is most of the 275 µs.
+  For `sma`, the conversion and re-wrapping take about a third of the call on `btc.csv`
+  and are lost in the variation at 1,000,000 rows.
+
+## Other libraries
+
+`benchmarks/peers.py` times six indicators against `ta` 0.11.0, `pandas-ta-classic` 0.9.0 and
+TA-Lib 0.8.4 on the same machine. Every library gets the same Series and periods, and each
+time is the best of 3 `timeit` repeats. `pandas-ta-classic` calls TA-Lib when that is
+installed, so the script turns that off to time its own code. To rerun it:
+
+```bash
+pip install TA-Lib ta pandas-ta-classic
+python benchmarks/peers.py --repeat 3
+```
+
+btc.csv (7,940 rows), best time per call:
+
+| function | ta-indicators | ta | pandas-ta-classic | TA-Lib |
+|---|---:|---:|---:|---:|
+| sma | 50.6 µs | 91.5 µs | 94.6 µs | 16.5 µs |
+| ema | 85.7 µs | 75.2 µs | 252 µs | 16.5 µs |
+| rsi | 196 µs | 551 µs | 1.04 ms | 29.1 µs |
+| atr | 132 µs | 14.5 ms | 688 µs | 18 µs |
+| roc | 21.1 µs | 123 µs | 120 µs | 15.5 µs |
+| macd | 610 µs | 281 µs | 3.9 ms | 29.8 µs |
+
+100,000 rows, best time per call:
+
+| function | ta-indicators | ta | pandas-ta-classic | TA-Lib |
+|---|---:|---:|---:|---:|
+| sma | 408 µs | 672 µs | 677 µs | 137 µs |
+| ema | 517 µs | 571 µs | 859 µs | 137 µs |
+| rsi | 1.3 ms | 3.66 ms | 4.96 ms | 293 µs |
+| atr | 804 µs | 183 ms | 1.9 ms | 146 µs |
+| roc | 89.3 µs | 266 µs | 282 µs | 121 µs |
+| macd | 4.29 ms | 1.89 ms | 58 ms | 246 µs |
+
+* TA-Lib runs compiled C and is the fastest on every row but `roc` at 100,000 rows.
+* `ta_indicators` is faster than `pandas-ta-classic` on every row, and faster than `ta` on
+  every row but `macd` on both datasets and `ema` on `btc.csv`.
+* `macd` is the line, the signal line and the histogram. `macd`, `macd_signal` and
+  `macd_histogram` each compute the line again, and the other libraries compute it once.
+  `ema(line, 9)` and `line - signal` give the other two lines without that.
+* In a second run, `ema` took 71 µs on `btc.csv`, just ahead of `ta`. No other row changed
+  order.
 
 ## Variation between runs
 
-A second run matched these within 15% on every row except the ones below.  At
-1,000,000 rows a call's time also depends on what ran before it in the same process:
-`sma(series)` measures 4.3 ms in the wrapper table but 7.3 ms as the first row of the
-1,000,000-row times.
+A second run of the pandas comparison matched the times above within 15% on every row except
+these. Times at 1,000,000 rows also depend on what ran before in the same process.
 
 | row | above | second run |
 |---|---:|---:|
-| rolling max and min, `btc.csv` | 57 µs | 93 µs |
-| rolling max, 1,000,000 rows | 8.9 ms | 13.4 ms |
-| rolling min, 1,000,000 rows | 8.11 ms | 13.5 ms |
-| `sma`, 1,000,000 rows | 7.31 ms | 5.77 ms |
-| rolling sum, 1,000,000 rows | 6.78 ms | 5.23 ms |
-| rolling mean, 1,000,000 rows | 7.45 ms | 5.64 ms |
-| `roc`, 1,000,000 rows | 1.45 ms | 1.08 ms |
+| `ema`, `btc.csv` | 72 µs | 87.1 µs |
+| `macd`, `btc.csv` | 129 µs | 160 µs |
+| pandas `atr`, `btc.csv` | 361 µs | 299 µs |
+| `sma`, 1,000,000 rows | 6.54 ms | 21 ms |
+| rolling sum, 1,000,000 rows | 7.61 ms | 12.6 ms |
+| `ema`, 1,000,000 rows | 3.83 ms | 5.46 ms |
+| `atr`, 1,000,000 rows | 15.8 ms | 13.3 ms |
+| `rsi`, 1,000,000 rows | 17.3 ms | 20.9 ms |
+| `macd`, 1,000,000 rows | 11.5 ms | 15.1 ms |
+| `@pd_series_to_np_array`, 1,000,000 rows | 275 µs | 324 µs |
+| `sma.__wrapped__`, 1,000,000 rows | 7.62 ms | 6.27 ms |
