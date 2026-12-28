@@ -1,6 +1,6 @@
 # TA-Indicators 1.1.1
 
-Fast technical analysis for Python: indicators, charts and sample data in one install.
+Optimized technical analysis for Python: indicators, charts and sample data in one install.
 
 [![tests](https://github.com/pegahcarter/ta-indicators/actions/workflows/tests.yml/badge.svg)](https://github.com/pegahcarter/ta-indicators/actions/workflows/tests.yml)
 [![PyPI](https://img.shields.io/pypi/v/ta-indicators)](https://pypi.org/project/ta-indicators/)
