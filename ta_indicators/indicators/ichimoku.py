@@ -10,8 +10,6 @@ from ta_indicators.utils.parse_dates import parse_dates
 
 from .rolling import rolling
 
-import matplotlib.dates as mdates
-
 import matplotlib.pyplot as plt
 
 import pandas as pd
@@ -175,10 +173,6 @@ class Ichimoku:
 
         fig.suptitle("Ichimoku", fontsize=30)
         plt.ylabel("BTC price ($)")
-
-        ax.xaxis.set_major_locator(mdates.MonthLocator())
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%y"))
-        plt.xticks(rotation=45)
 
         # zorder 0 keeps the cloud behind the candles
         plt.fill_between(

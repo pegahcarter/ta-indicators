@@ -21,6 +21,9 @@
 
 ### Fixed
 
+* The `Bollinger` and `Ichimoku` charts label the x axis to suit its range. They had one
+  label per month, so a few days of hourly candles had none between the ends
+  ([#68](https://github.com/pegahcarter/ta-indicators/issues/68)).
 * `crossover` leaves out a position where either line is `NaN` there or just before. The
   first value of a moving average could count as a crossing.
 * `rsi` seeds the average gain and loss with the means over the first `n` price changes, as

@@ -8,7 +8,6 @@ from ta_indicators.utils.load_df import load_df
 from ta_indicators.utils.draw_candlesticks import draw_candlesticks
 from ta_indicators.utils.parse_dates import parse_dates
 
-import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import pandas as pd
 
@@ -121,10 +120,6 @@ class Bollinger:
         plt.plot(x, self.bollinger["l_band"], color="blue")
 
         draw_candlesticks(ax, self.df)
-
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%y"))
-        ax.xaxis.set_major_locator(mdates.MonthLocator())
-        plt.xticks(rotation=45)
 
         fig.suptitle("Bollinger Bands", fontsize=30)
         plt.ylabel("BTC price ($)")
