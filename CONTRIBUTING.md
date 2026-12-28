@@ -41,10 +41,12 @@ Indicators live in `ta_indicators/indicators`, one function per file, and are re
 `ta_indicators/indicators/__init__.py`. Follow what the existing ones do:
 
 * **Return the kind of array you are given.** A `pd.Series` in gives a `pd.Series` on the
-  same index, and an array in gives an array. Use `@pd_series_to_np_array` when `NaN`
-  should be read as 0, and `@series_in_series_out` when it should pass through
-  unchanged (see [docs/wrappers.md](docs/wrappers.md)). The test file `tests/test_return_types.py`
+  same index, and an array in gives an array. Use `@series_in_series_out`, which
+  passes `NaN` through unchanged. `@pd_series_to_np_array` reads it as 0 (see
+  [docs/wrappers.md](docs/wrappers.md)). The test file `tests/test_return_types.py`
   checks this for every indicator, so add yours to its table.
+* **Return `NaN` where there is no value yet**, such as before the first full window, so
+  that a chart leaves a gap and an average skips it.
 * **Annotate it** with the `Array` type variable from `ta_indicators/_typing.py`, and add a
   line for it to `tests/typing_usage.py`.
 * **Document it** with a docstring that says what it computes, its arguments, what it

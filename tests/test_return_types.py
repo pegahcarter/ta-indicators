@@ -47,7 +47,7 @@ CASES = pytest.mark.parametrize("name", sorted(SINGLE))
 # The ones wrapped with series_in_series_out
 NAN_AWARE = pytest.mark.parametrize(
     "name",
-    ["double_smooth", "ema", "macd", "macd_histogram", "macd_signal", "rsi", "sdev", "tsi"],
+    sorted(set(SINGLE) - {"td_sequential"}),
 )
 
 

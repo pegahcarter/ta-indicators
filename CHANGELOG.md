@@ -10,6 +10,13 @@
 
 ### Changed
 
+* `sma`, `rolling`, `atr`, `mmo`, `cmf` and `roc` return `NaN` where there is no full window
+  yet, as `sdev` does. They returned 0, which pulled averages down and drew lines from $0.
+  Use `.fillna(0)` for the old values. `rolling` returns floats for integer input, because
+  an integer array cannot hold `NaN`.
+* A `NaN` in the input of those indicators gives `NaN` for the windows that hold it. In a
+  Series it was read as a price of 0, and in an array it spread to every later `sma`. One
+  indicator can now take the output of another, such as `sma(rsi(close, 14), 5)`.
 * `btc.csv` ships with the package, so `OHLCV().btc` and the default chart data work
   offline. `OHLCV` loads each other coin when its attribute is first read. It downloaded
   all seven coins (7.3 MB) when it was created, and failed if any download did
@@ -17,6 +24,8 @@
 
 ### Fixed
 
+* `crossover` leaves out a position where either line is `NaN` there or just before. The
+  first value of a moving average could count as a crossing.
 * `rsi` seeds the average gain and loss with the means over the first `n` price changes, as
   Wilder's does. It summed `n + 1` changes and divided by `n`, which on `btc.csv` moved the
   first values of a 14-period RSI by about 2 points, fading over about 100 rows. The first

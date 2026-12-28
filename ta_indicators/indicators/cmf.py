@@ -25,7 +25,8 @@ def cmf(df: pd.DataFrame, n: int = 2) -> pd.Series:
         n: Number of candles summed.
 
     Returns:
-        A Series on the index of ``df``. The first ``n - 1`` values are 0.
+        A Series on the index of ``df``. The first ``n - 1`` values, which have no
+        full window, are ``NaN``.
 
     Raises:
         LookupError: ``df`` lacks one of the four columns.
@@ -37,7 +38,7 @@ def cmf(df: pd.DataFrame, n: int = 2) -> pd.Series:
         ...     "high": [2.0, 3.0, 5.0, 4.0], "low": [0.0, 1.0, 3.0, 2.0],
         ...     "close": [1.8, 2.2, 4.8, 2.0], "volume": [1.0, 2.0, 3.0, 4.0]})
         >>> cmf(df, n=2).round(4).tolist()
-        [0.0, 0.4, 0.56, -0.2286]
+        [nan, 0.4, 0.56, -0.2286]
     """
 
     # Ensure we have all columns
@@ -55,7 +56,4 @@ def cmf(df: pd.DataFrame, n: int = 2) -> pd.Series:
     avg_roll = rolling(avg, fn="sum", n=n)
     vol_roll = rolling(volume, fn="sum", n=n)
 
-    _chaikin_money_flow = avg_roll / vol_roll
-    _chaikin_money_flow[: n - 1] = 0
-
-    return _chaikin_money_flow
+    return avg_roll / vol_roll

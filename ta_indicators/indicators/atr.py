@@ -4,14 +4,14 @@ from __future__ import absolute_import, annotations, division, print_function, u
 
 from ta_indicators._typing import Array
 
-from ta_indicators.wrappers import _without_float_warnings, pd_series_to_np_array
+from ta_indicators.wrappers import _without_float_warnings, series_in_series_out
 
 from .sma import sma
 
 import numpy as np
 
 
-@pd_series_to_np_array
+@series_in_series_out
 @_without_float_warnings
 def atr(high: Array, low: Array, close: Array, n: int = 14) -> Array:
     """Average true range: the simple moving average of the true range.
@@ -29,15 +29,18 @@ def atr(high: Array, low: Array, close: Array, n: int = 14) -> Array:
 
     Returns:
         The average true range, a Series on the index of ``high`` for Series input.
-        The first ``n - 1`` values are 0. ``NaN`` in a Series is read as 0.
+        The first ``n - 1`` values, which have no full window, are ``NaN``.
 
     Example:
         >>> import pandas as pd
         >>> from ta_indicators.indicators import atr
         >>> s = pd.Series([1.0, 2.0, 4.0, 3.0, 5.0, 8.0])
         >>> atr(s + 1, s - 1, s, n=2).tolist()
-        [0.0, 2.0, 2.5, 2.5, 2.5, 3.5]
+        [nan, 2.0, 2.5, 2.5, 2.5, 3.5]
     """
+
+    # As arrays, so nothing below aligns on an index
+    high, low, close = (np.asarray(x, dtype=float) for x in (high, low, close))  # type: ignore[assignment]
 
     # The first candle has no previous close; using its own close makes its
     # true range high - low

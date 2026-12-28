@@ -27,11 +27,11 @@ def test_result_keeps_input_index():
     out = rolling(src, fn="max", n=2)
 
     assert out.index.tolist() == [10, 11, 12]
-    assert out.tolist() == [0.0, 2.0, 3.0]
+    np.testing.assert_array_equal(out, [np.nan, 2.0, 3.0])
 
 
 def test_nan_is_filled_with_zero():
-    out = rolling(pd.Series([1.0, np.nan, 3.0]), fn="max", n=1)
+    out = pd_series_to_np_array(lambda src: src * 1)(pd.Series([1.0, np.nan, 3.0]))
 
     assert out.tolist() == [1.0, 0.0, 3.0]
 
@@ -56,10 +56,10 @@ def test_nan_in_one_argument_is_filled_without_touching_the_series():
 
 
 def test_integer_series_keeps_its_dtype():
-    out = rolling(pd.Series([1, 5, 2]), fn="max", n=2)
+    out = pd_series_to_np_array(lambda src: src * 1)(pd.Series([1, 5, 2]))
 
     assert out.dtype.kind == "i"
-    assert out.tolist() == [0, 5, 5]
+    assert out.tolist() == [1, 5, 2]
 
 
 def test_result_that_is_the_input_is_copied():

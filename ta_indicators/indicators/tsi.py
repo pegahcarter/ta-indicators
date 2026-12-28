@@ -39,6 +39,8 @@ def tsi(src: Array, slow: int = 25, fast: int = 13) -> Array:
     """
 
     _roc = roc(src, n=1)
+    # The first price has no change, and both EMAs start from 0
+    _roc.iloc[:1] = 0.0  # type: ignore[attr-defined]
 
     roc_double_smooth = double_smooth(_roc, slow=slow, fast=fast)
     roc_double_smooth_abs = double_smooth(abs(_roc), slow=slow, fast=fast)

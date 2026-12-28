@@ -26,7 +26,7 @@ def test_positional_parameters_match_keywords(fn, args, kwargs, btc):
 
 
 def test_cmf_positional_window(btc):
-    assert np.allclose(cmf(btc, 20), cmf(btc, n=20))
+    assert np.allclose(cmf(btc, 20), cmf(btc, n=20), equal_nan=True)
 
 
 def test_data_argument_is_still_converted(btc):

@@ -43,7 +43,8 @@ df[["date", "close", "sma20", "rsi14", "macd"]].tail(3)
 | 7939 | 2019:11:28 23:00:00 | 7461.79 | 7500.57 | 48.73 |  5.96 |
 
 A `pd.Series` in gives a `pd.Series` on the same index, and an array gives an array,
-so the results line up with `df` whatever its index. `cmf` takes the DataFrame and
+so the results line up with `df` whatever its index. Rows before the first full window
+are `NaN`. `cmf` takes the DataFrame and
 returns a `pd.Series` on its index.
 
 `OHLCV` provides sample data. `OHLCV().btc` holds 1-hour candles from 2019:01:01 00:00:00
