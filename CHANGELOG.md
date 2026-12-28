@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+* `rsi` seeds the average gain and loss with the means over the first `n` price changes, as
+  Wilder's does. It summed `n + 1` changes and divided by `n`, which on `btc.csv` moved the
+  first values of a 14-period RSI by about 2 points, fading over about 100 rows. The first
+  `n` values are `NaN`. They held the RSI of the seed, which used later prices
+  ([#61](https://github.com/pegahcarter/ta-indicators/issues/61)).
+
 ## 1.1.0
 
 ### Added
