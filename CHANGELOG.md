@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Added
+
+* `td_sequential` takes `signed=True`, which makes the count negative while the price is
+  below the one `n` periods earlier. Rising and falling prices give the same counts
+  without it ([#62](https://github.com/pegahcarter/ta-indicators/issues/62)).
+
 ### Fixed
 
 * `rsi` seeds the average gain and loss with the means over the first `n` price changes, as

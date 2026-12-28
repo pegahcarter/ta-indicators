@@ -121,7 +121,8 @@ that many candles into one.
 * `rsi(src, n=2)`: relative strength index of `src` across `n` periods
 * `sdev(src, n=2)`: standard deviation across n periods
 * `sma(src, n=2)`: simple moving average of `src` across `n` periods
-* `td_sequential(src, n=2)`: TD sequential of `src` across `n` periods
+* `td_sequential(src, n=2, signed=False)`: TD sequential of `src` across `n` periods. With
+  `signed=True` the count is negative while the price is below the one `n` periods earlier
 * `tsi(src, slow=25, fast=13)`: true strength indicator
 
 ### Utils
