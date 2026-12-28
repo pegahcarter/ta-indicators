@@ -2,12 +2,6 @@
 
 ## Unreleased
 
-### Added
-
-* `td_sequential` takes `signed=True`, which makes the count negative while the price is
-  below the one `n` periods earlier. Rising and falling prices give the same counts
-  without it ([#62](https://github.com/pegahcarter/ta-indicators/issues/62)).
-
 ### Changed
 
 * `sma`, `rolling`, `atr`, `mmo`, `cmf` and `roc` return `NaN` where there is no full window
@@ -17,6 +11,9 @@
 * A `NaN` in the input of those indicators gives `NaN` for the windows that hold it. In a
   Series it was read as a price of 0, and in an array it spread to every later `sma`. One
   indicator can now take the output of another, such as `sma(rsi(close, 14), 5)`.
+* `td_sequential` counts are negative while the price is below the one `n` periods earlier.
+  Rising and falling prices gave the same counts. Use `abs()` for the old values
+  ([#62](https://github.com/pegahcarter/ta-indicators/issues/62)).
 * `btc.csv` ships with the package, so `OHLCV().btc` and the default chart data work
   offline. `OHLCV` loads each other coin when its attribute is first read. It downloaded
   all seven coins (7.3 MB) when it was created, and failed if any download did

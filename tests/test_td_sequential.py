@@ -23,8 +23,7 @@ def test_count_restarts_at_one_when_the_comparison_flips():
 
     got = list(td_sequential(src, n=2))
 
-    assert got[:4] == [0, 0, 1, 2]
-    assert got[4] == 1
+    assert got == [0, 0, 1, 2, -1, -2, -3]
 
 
 def test_series_input_returns_a_series_on_the_same_index():
@@ -47,15 +46,15 @@ def test_data_with_no_price_to_compare_is_all_zeros(length):
     assert got.tolist() == [0] * length
 
 
-def test_signed_count_is_negative_while_the_price_is_lower():
+def test_count_is_negative_while_the_price_is_lower():
     # Regression for #62
     src = np.array([1.0, 2.0, 3.0, 4.0, 2.0, 1.0, 0.0, 1.0, 5.0])
 
-    assert td_sequential(src, n=2, signed=True).tolist() == [0, 0, 1, 2, -1, -2, -3, 1, 2]
+    assert td_sequential(src, n=2).tolist() == [0, 0, 1, 2, -1, -2, -3, 1, 2]
 
 
 @pytest.mark.parametrize("n", [1, 4, 9])
-def test_signed_count_matches_a_loop_and_keeps_the_unsigned_size(btc, n):
+def test_matches_a_loop(btc, n):
     close = btc["close"]
     expected = [0] * n
     for i in range(n, len(close)):
@@ -63,7 +62,6 @@ def test_signed_count_matches_a_loop_and_keeps_the_unsigned_size(btc, n):
         same = expected[-1] * direction > 0
         expected.append(expected[-1] + direction if same else direction)
 
-    got = td_sequential(close, n=n, signed=True)
+    got = td_sequential(close, n=n)
 
     assert got.tolist() == expected
-    assert got.abs().tolist() == td_sequential(close, n=n).tolist()
