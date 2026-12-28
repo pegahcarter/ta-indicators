@@ -34,6 +34,9 @@ def td_sequential(src: Array, n: int = 2) -> Array:
         [0, 0, 1, 2, 3, 4]
     """
 
+    if len(src) <= n:
+        return np.zeros(len(src), dtype=int)  # type: ignore[return-value]
+
     old_gt_new = src[:-n] > src[n:]
     diff_lst = np.diff(old_gt_new)
     diff_lst = np.insert(diff_lst, 0, False)

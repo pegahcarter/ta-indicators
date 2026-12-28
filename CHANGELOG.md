@@ -9,6 +9,8 @@
   first values of a 14-period RSI by about 2 points, fading over about 100 rows. The first
   `n` values are `NaN`. They held the RSI of the seed, which used later prices
   ([#61](https://github.com/pegahcarter/ta-indicators/issues/61)).
+* `td_sequential` returns one 0 per row when the data has `n` rows or fewer. It returned
+  `n + 1` values ([#66](https://github.com/pegahcarter/ta-indicators/issues/66)).
 
 ## 1.1.0
 

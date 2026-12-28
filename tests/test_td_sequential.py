@@ -1,5 +1,6 @@
 import numpy as np
 import pandas as pd
+import pytest
 
 from ta_indicators.indicators import td_sequential
 
@@ -33,3 +34,14 @@ def test_series_input_returns_a_series_on_the_same_index():
 
     assert isinstance(got, pd.Series)
     assert got.index.tolist() == list("abcdef")
+
+
+@pytest.mark.parametrize("length", [0, 1, 4])
+def test_data_with_no_price_to_compare_is_all_zeros(length):
+    # Regression for #66
+    src = pd.Series(np.arange(float(length)))
+
+    got = td_sequential(src, n=4)
+
+    assert got.index.equals(src.index)
+    assert got.tolist() == [0] * length
