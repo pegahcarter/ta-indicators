@@ -69,23 +69,23 @@ def pandas_atr(high, low, close, n):
 def pandas_rsi(close, n):
     """Wilder RSI seeded the way ta_indicators seeds it.
 
-    ta_indicators seeds up/down from the first n + 1 deltas divided by n, then
-    applies (prev * (n - 1) + x) / n from index n on, which is ewm with
-    alpha = 1 / n and adjust=False started at the seed.
+    ta_indicators seeds up/down from the mean of the first n deltas at index n, then
+    applies (prev * (n - 1) + x) / n, which is ewm with alpha = 1 / n and
+    adjust=False started at the seed.
     """
     deltas = close.diff().to_numpy()[1:]
-    seed = deltas[: n + 1]
-    # Index n - 1 holds the seed; index i >= n steps with deltas[i - 1].
+    seed = deltas[:n]
+    # Index n holds the seed; index i > n steps with deltas[i - 1].
     gains = np.concatenate(
-        [[seed[seed > 0].sum() / n], np.clip(deltas[n - 1 :], 0, None)]
+        [[seed[seed > 0].sum() / n], np.clip(deltas[n:], 0, None)]
     )
     losses = np.concatenate(
-        [[-seed[seed < 0].sum() / n], np.clip(-deltas[n - 1 :], 0, None)]
+        [[-seed[seed < 0].sum() / n], np.clip(-deltas[n:], 0, None)]
     )
     up = pd.Series(gains).ewm(alpha=1 / n, adjust=False).mean().to_numpy()
     down = pd.Series(losses).ewm(alpha=1 / n, adjust=False).mean().to_numpy()
     out = np.full(len(close), np.nan)
-    out[n - 1 :] = 100 - 100 / (1 + up / down)
+    out[n:] = 100 - 100 / (1 + up / down)
     return out
 
 
@@ -120,7 +120,7 @@ def cases(df):
         ("roc", f"vs pct_change({N})", lambda: roc(c, n=N),
          lambda: c.pct_change(N), N),
         ("rsi", f"vs ewm(alpha=1/{N_RSI}) gains and losses",
-         lambda: rsi(c, n=N_RSI), lambda: pandas_rsi(c, N_RSI), N_RSI - 1),
+         lambda: rsi(c, n=N_RSI), lambda: pandas_rsi(c, N_RSI), N_RSI),
         ("macd", f"vs ewm({MACD_FAST}) - ewm({MACD_SLOW})",
          lambda: macd(c, slow=MACD_SLOW, fast=MACD_FAST),
          lambda: c.ewm(span=MACD_FAST, adjust=False).mean()
