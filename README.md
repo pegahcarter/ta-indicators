@@ -1,4 +1,4 @@
-# TA-Indicators 1.1.1
+# TA-Indicators 1.2.0
 
 Optimized technical analysis for Python: indicators, charts and sample data in one install.
 

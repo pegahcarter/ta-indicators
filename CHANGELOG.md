@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.0
 
 ### Added
 
@@ -11,8 +11,8 @@
 
 * `atr` uses Wilder smoothing, as TA-Lib does, and its first `n` values are `NaN`. It was a
   simple average. `Renko` sizes its bricks from it, so `set_brick_size(auto=True)` gives a
-  different size. `sma(atr(high, low, close, n=1), n)` gives the
-  old average, from one row later.
+  different size. `sma(atr(high, low, close, n=1), n)` gives the old average, from one row
+  later.
 * The defaults are the usual ones: 14 periods for `rsi` (it was 2), 26 and 12 for `macd`,
   `macd_signal` and `macd_histogram` (25 and 13), 20 for `cmf` (2) and 4 for
   `td_sequential` (2). Calls that pass their own periods are not affected.
