@@ -10,7 +10,7 @@ import numpy as np
 
 
 @pd_series_to_np_array
-def td_sequential(src: Array, n: int = 2) -> Array:
+def td_sequential(src: Array, n: int = 4) -> Array:
     """A run-length count of how long each price has stayed above or below the price
     ``n`` periods earlier.
 

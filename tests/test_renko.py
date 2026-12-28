@@ -42,7 +42,7 @@ def test_auto_brick_size_skips_warm_up(btc):
     n = 14
     brick_size = r.set_brick_size(auto=True, atr_interval=n)
 
-    expected = np.median(reference_atr(btc, n)[n - 1 :])
+    expected = np.median(reference_atr(btc, n)[n:])
     assert np.isclose(brick_size, expected)
 
 

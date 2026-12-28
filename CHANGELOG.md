@@ -1,5 +1,28 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+* Everything can be used from the top level, such as `import ta_indicators as ta` and
+  `ta.rsi(close)`. The longer imports still work.
+
+### Changed
+
+* `atr` uses Wilder smoothing, as TA-Lib does, and its first `n` values are `NaN`. It was a
+  simple average. `Renko` sizes its bricks from it, so `set_brick_size(auto=True)` gives a
+  different size. `sma(atr(high, low, close, n=1), n)` gives the
+  old average, from one row later.
+* The defaults are the usual ones: 14 periods for `rsi` (it was 2), 26 and 12 for `macd`,
+  `macd_signal` and `macd_histogram` (25 and 13), 20 for `cmf` (2) and 4 for
+  `td_sequential` (2). Calls that pass their own periods are not affected.
+
+### Fixed
+
+* `ema`, `rsi`, `macd` and the functions built on them take a steady time on long series.
+  NumPy spread two small steps across threads, so the same call on 1,000,000 rows could
+  take several times longer from one run to the next.
+
 ## 1.1.1
 
 ### Added

@@ -14,14 +14,13 @@ import numpy as np
 
 
 @series_in_series_out
-def macd(src: Array, slow: int = 25, fast: int = 13) -> Array:
+def macd(src: Array, slow: int = 26, fast: int = 12) -> Array:
     """Moving average convergence/divergence: the fast EMA minus the slow EMA.
 
     Args:
         src: Prices, as a Series or an array.
         slow: Periods of the slow EMA.
-        fast: Periods of the fast EMA. The defaults are 25 and 13, not the 26 and 12
-            that are common elsewhere.
+        fast: Periods of the fast EMA.
 
     Returns:
         The MACD line, a Series on the index of ``src`` for Series input. See

@@ -12,7 +12,7 @@ import pandas as pd
 @series_in_series_out
 @args_to_dtype(pd.DataFrame)
 @_without_float_warnings
-def cmf(df: pd.DataFrame, n: int = 2) -> pd.Series:
+def cmf(df: pd.DataFrame, n: int = 20) -> pd.Series:
     """Chaikin Money Flow: money flow volume over ``n`` candles as a share of volume.
 
     Each candle's money flow volume is ``(2 * close - high - low) / (high - low +

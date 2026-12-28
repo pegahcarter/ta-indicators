@@ -6,7 +6,7 @@
 import ccxt
 import pandas as pd
 
-from ta_indicators.indicators import Bollinger, rsi
+import ta_indicators as ta
 
 
 def fetch_candles():
@@ -18,10 +18,10 @@ def fetch_candles():
 
 
 df = fetch_candles()
-df["rsi14"] = rsi(df["close"], n=14)
+df["rsi14"] = ta.rsi(df["close"], n=14)
 print(df[["date", "close", "rsi14"]].tail())
 
-bands = Bollinger(df)
+bands = ta.Bollinger(df)
 bands.build(n=20, ndev=2)
 ax = bands.plot(show=False)
 ax.set_ylabel("BTC price (USDT)")

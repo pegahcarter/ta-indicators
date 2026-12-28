@@ -38,7 +38,7 @@ and library calls newer than 3.9 and the dependency floors in `pyproject.toml`.
 ## Adding or changing an indicator
 
 Indicators live in `ta_indicators/indicators`, one function per file, and are re-exported from
-`ta_indicators/indicators/__init__.py`. Follow what the existing ones do:
+`ta_indicators/indicators/__init__.py` and `ta_indicators/__init__.py`. Follow what the existing ones do:
 
 * **Return the kind of array you are given.** A `pd.Series` in gives a `pd.Series` on the
   same index, and an array in gives an array. Use `@series_in_series_out`, which
@@ -54,7 +54,8 @@ Indicators live in `ta_indicators/indicators`, one function per file, and are re
   example with a small input and its output: pytest runs it.
 * **Test it** against an independent calculation, such as a straightforward loop or the
   pandas equivalent, on the bundled data (the `btc` fixture in `tests/conftest.py`) and
-  on edge cases: empty input, `n` larger than the data, and `NaN`.
+  on edge cases: empty input, `n` larger than the data, and `NaN`. If TA-Lib has it, add it
+  to `tests/data/make_talib.py` and `tests/test_talib.py` too.
 * **List it** in the Methods section of the README, and add an entry to
   `CHANGELOG.md` under an `Unreleased` heading at the top (add the heading if there is none). Say so there if a change alters what
   existing code gets back.
@@ -65,6 +66,7 @@ Benchmarks summary in the README if it no longer holds:
 
 ```bash
 python benchmarks/benchmark.py --charts benchmarks/img
+python benchmarks/peers.py --repeat 3 --charts benchmarks/img  # needs TA-Lib, ta and pandas-ta-classic
 ```
 
 Timings vary from run to run, so say which rows moved between runs, as that page does.

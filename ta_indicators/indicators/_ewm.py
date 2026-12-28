@@ -10,6 +10,9 @@ The rounding error at each step is about eps * a**-2 times the recent |y|, as in
 sequential loop, because b**j scales the cumulative sum back down.  The carries
 from block to block follow the same recurrence with decay b**B, so they are solved
 the same way, until the decay is small enough to cut the recurrence off.
+
+Dot products use einsum, which does not call BLAS: BLAS splits them across threads, and
+the time per call then varies several-fold.
 """
 from __future__ import absolute_import, division, print_function, unicode_literals
 
@@ -30,7 +33,7 @@ def _in_range(u):
     """ True if every value of `u` is finite and below 2**512 in magnitude """
 
     with np.errstate(over="ignore"):
-        return math.isfinite(u @ u)
+        return math.isfinite(np.einsum("i,i->", u, u))
 
 
 def _scan(u, a, b, y0):
@@ -63,7 +66,7 @@ def _scan(u, a, b, y0):
     carries = np.empty(m)
     carries[0] = y0
     if m > 1:
-        ends = a * blocks[: m - 1].dot(powers[::-1])
+        ends = a * np.einsum("ij,j->i", blocks[: m - 1], powers[::-1])
         carries[1:] = _scan(ends, 1.0, b ** B, y0)
 
     # b**(j + 1) * c == a * b**j * (c * b / a), so the carry enters the cumsum
