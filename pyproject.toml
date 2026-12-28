@@ -47,6 +47,8 @@ classifiers = [
 
 [project.urls]
 Homepage = "https://github.com/pegahcarter/ta-indicators"
+Issues = "https://github.com/pegahcarter/ta-indicators/issues"
+Changelog = "https://github.com/pegahcarter/ta-indicators/blob/master/CHANGELOG.md"
 
 [project.optional-dependencies]
 # pytest.ini sets `pythonpath`, which pytest added in 7.0. tomli reads pyproject.toml

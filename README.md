@@ -180,6 +180,10 @@ equivalents on the bundled 7,940 rows, where `ema` is within 5% of pandas. At 1,
 rows all but `sdev` are faster, and `sdev` matches pandas. See the
 [times, charts and analysis](https://github.com/pegahcarter/ta-indicators/blob/master/docs/benchmarks.md).
 
+## Questions and bugs
+
+Open an [issue](https://github.com/pegahcarter/ta-indicators/issues).
+
 ## Contributing
 
 See [CONTRIBUTING.md](https://github.com/pegahcarter/ta-indicators/blob/master/CONTRIBUTING.md)

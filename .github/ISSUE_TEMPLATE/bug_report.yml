@@ -1,0 +1,26 @@
+name: Bug report
+description: Something gives an error or a wrong result
+labels: [bug]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows the problem
+      description: The shortest code that still goes wrong, with a few rows of your data or the sample data from `OHLCV().btc`.
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the full error message if there is one.
+    validations:
+      required: true
+  - type: textarea
+    id: versions
+    attributes:
+      label: Versions
+      description: The output of `python -V` and `pip list | grep -i -E "ta-indicators|pandas|numpy|matplotlib"`.
+    validations:
+      required: true
