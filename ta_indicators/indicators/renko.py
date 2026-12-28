@@ -5,6 +5,7 @@ from __future__ import absolute_import, annotations, division, print_function, u
 from typing import Dict, List, Optional, Sequence
 
 from ta_indicators.utils.load_df import load_df
+from ta_indicators.wrappers import _without_float_warnings
 
 from .atr import atr
 
@@ -135,6 +136,7 @@ class Renko:
         self.renko["date"].append(self.df["date"].iat[i])
         return
 
+    @_without_float_warnings
     def build(self) -> Dict[str, list]:
         """Build the bricks from the closing prices.
 

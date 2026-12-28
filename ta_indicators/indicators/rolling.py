@@ -5,12 +5,13 @@ from __future__ import absolute_import, annotations, division, print_function, u
 from typing import Literal, Optional
 from ta_indicators._typing import Array
 
-from ta_indicators.wrappers import pd_series_to_np_array
+from ta_indicators.wrappers import _without_float_warnings, pd_series_to_np_array
 
 import numpy as np
 
 
 @pd_series_to_np_array
+@_without_float_warnings
 def rolling(
     src: Array,
     n: int = 2,

@@ -24,6 +24,10 @@
   ([#61](https://github.com/pegahcarter/ta-indicators/issues/61)).
 * `td_sequential` returns one 0 per row when the data has `n` rows or fewer. It returned
   `n + 1` values ([#66](https://github.com/pegahcarter/ta-indicators/issues/66)).
+* Importing `ta_indicators` leaves NumPy's warning settings alone. It turned off divide and
+  invalid-value warnings for the whole program. The indicators still give `NaN` or `inf`
+  without a warning where they divide by zero, and your own code warns again
+  ([#64](https://github.com/pegahcarter/ta-indicators/issues/64)).
 
 ## 1.1.0
 

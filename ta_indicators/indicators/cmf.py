@@ -2,7 +2,7 @@
 # -*- coding: utf-8; py-indent-offset:4 -*-
 from __future__ import absolute_import, annotations, division, print_function, unicode_literals
 
-from ta_indicators.wrappers import args_to_dtype, series_in_series_out
+from ta_indicators.wrappers import _without_float_warnings, args_to_dtype, series_in_series_out
 
 from .rolling import rolling
 
@@ -11,6 +11,7 @@ import pandas as pd
 
 @series_in_series_out
 @args_to_dtype(pd.DataFrame)
+@_without_float_warnings
 def cmf(df: pd.DataFrame, n: int = 2) -> pd.Series:
     """Chaikin Money Flow: money flow volume over ``n`` candles as a share of volume.
 
