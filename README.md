@@ -1,4 +1,4 @@
-# TA-Indicators 1.1.0
+# TA-Indicators 1.1.1
 
 Technical analysis indicators and charts for OHLCV data, written in NumPy.
 
