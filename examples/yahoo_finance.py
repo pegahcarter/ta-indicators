@@ -5,7 +5,7 @@
 """
 import yfinance as yf
 
-from ta_indicators.indicators import Ichimoku, macd_histogram
+import ta_indicators as ta
 
 
 def fetch_candles():
@@ -15,10 +15,10 @@ def fetch_candles():
 
 
 df = fetch_candles()
-df["macd_histogram"] = macd_histogram(df["Close"], slow=26, fast=12, signal=9)
+df["macd_histogram"] = ta.macd_histogram(df["Close"])
 print(df[["Date", "Close", "macd_histogram"]].tail())
 
-cloud = Ichimoku(df)  # column names can be in any letter case
+cloud = ta.Ichimoku(df)  # column names can be in any letter case
 cloud.build(tenkan_interval=9, kijun_interval=26, senkou_b_interval=52, displacement=26)
 ax = cloud.plot(show=False)
 ax.set_ylabel("AAPL price (USD)")

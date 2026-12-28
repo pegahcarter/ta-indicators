@@ -30,7 +30,7 @@ def test_matches_pandas(btc, periods):
 
 def test_defaults_are_the_macd_defaults_and_a_signal_of_9(btc):
     close = btc["close"]
-    _, signal_line, histogram = pandas_macd(close, 25, 13, 9)
+    _, signal_line, histogram = pandas_macd(close, 26, 12, 9)
 
     np.testing.assert_allclose(macd_signal(close), signal_line, atol=1e-9)
     np.testing.assert_allclose(macd_histogram(close), histogram, atol=1e-9)

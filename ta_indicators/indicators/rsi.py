@@ -13,7 +13,7 @@ import numpy as np
 
 @series_in_series_out
 @_without_float_warnings
-def rsi(src: Array, n: int = 2) -> Array:
+def rsi(src: Array, n: int = 14) -> Array:
     """Relative strength index with Wilder smoothing, from 0 to 100.
 
     The average gain and average loss start as the means of the gains and of the

@@ -39,7 +39,7 @@ from ta_indicators.wrappers import args_to_dtype, pd_series_to_np_array
 N = 20
 N_ATR = 14
 N_RSI = 14
-MACD_SLOW, MACD_FAST = 25, 13
+MACD_SLOW, MACD_FAST = 26, 12
 
 
 def load_btc():
@@ -57,13 +57,16 @@ def synthetic(rows, seed=0):
 
 
 def pandas_atr(high, low, close, n):
-    # The first row has no previous close; max(skipna) then picks high - low,
-    # which is what ta_indicators uses for the first candle.
+    """Wilder ATR seeded the way ta_indicators seeds it: the mean of the first n true
+    ranges at index n, then ewm with alpha = 1 / n and adjust=False."""
     prev = close.shift(1)
     tr = pd.concat(
         [high - low, (high - prev).abs(), (low - prev).abs()], axis=1
-    ).max(axis=1)
-    return tr.rolling(n).mean()
+    ).max(axis=1).to_numpy()
+    seeded = np.concatenate([[tr[1 : n + 1].mean()], tr[n + 1 :]])
+    out = np.full(len(close), np.nan)
+    out[n:] = pd.Series(seeded).ewm(alpha=1 / n, adjust=False).mean().to_numpy()
+    return out
 
 
 def pandas_rsi(close, n):
@@ -114,9 +117,9 @@ def cases(df):
          lambda: c.ewm(span=N, min_periods=1, adjust=False).mean(), 0),
         ("sdev", f"vs rolling({N}).std()", lambda: sdev(c, n=N),
          lambda: c.rolling(N).std(), N - 1),
-        ("atr", f"vs true range + rolling({N_ATR}).mean()",
+        ("atr", f"vs true range + ewm(alpha=1/{N_ATR})",
          lambda: atr(h, l, c, n=N_ATR),
-         lambda: pandas_atr(h, l, c, N_ATR), N_ATR - 1),
+         lambda: pandas_atr(h, l, c, N_ATR), N_ATR),
         ("roc", f"vs pct_change({N})", lambda: roc(c, n=N),
          lambda: c.pct_change(N), N),
         ("rsi", f"vs ewm(alpha=1/{N_RSI}) gains and losses",

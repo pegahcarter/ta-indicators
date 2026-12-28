@@ -130,20 +130,20 @@ With neither, it loads the 1-hour BTC data that `OHLCV` provides. `interval` gro
 that many candles into one.
 
 ### Indicators Without Chart Functionality
-* `atr(high, low, close, n=14)`: average true range from candlestick data
-* `cmf(df, n=2)`: Chaikin Money Flow of an OHLCV dataset
+* `atr(high, low, close, n=14)`: average true range of candles, with Wilder smoothing
+* `cmf(df, n=20)`: Chaikin Money Flow of an OHLCV dataset
 * `double_smooth(src, slow=25, fast=13)`: The smoothed value of two EMAs
 * `ema(src, n=2)`: exponential moving average for a list of `src` across `n` periods
-* `macd(src, slow=25, fast=13)`: moving average convergence/divergence of `src`
-* `macd_histogram(src, slow=25, fast=13, signal=9)`: MACD line minus its signal line
-* `macd_signal(src, slow=25, fast=13, signal=9)`: signal line, an EMA of the MACD line across `signal` periods
+* `macd(src, slow=26, fast=12)`: moving average convergence/divergence of `src`
+* `macd_histogram(src, slow=26, fast=12, signal=9)`: MACD line minus its signal line
+* `macd_signal(src, slow=26, fast=12, signal=9)`: signal line, an EMA of the MACD line across `signal` periods
 * `mmo(src, n=2)`: Murrey Math oscillator of `src`
 * `roc(src, n=2)`: rate of change of `src` across `n` periods
 * `rolling(src, n=2, fn=None, axis=1)`: rolling `sum`, `mean`, `max`, or `min` of `src` across `n` periods (`axis` is unused)
-* `rsi(src, n=2)`: relative strength index of `src` across `n` periods
+* `rsi(src, n=14)`: relative strength index of `src` across `n` periods
 * `sdev(src, n=2)`: standard deviation across n periods
 * `sma(src, n=2)`: simple moving average of `src` across `n` periods
-* `td_sequential(src, n=2)`: TD sequential of `src` across `n` periods. The count is
+* `td_sequential(src, n=4)`: TD sequential of `src` across `n` periods. The count is
   negative while the price is below the one `n` periods earlier
 * `tsi(src, slow=25, fast=13)`: true strength indicator
 

@@ -11,7 +11,7 @@ from .macd import macd_values
 
 
 @series_in_series_out
-def macd_signal(src: Array, slow: int = 25, fast: int = 13, signal: int = 9) -> Array:
+def macd_signal(src: Array, slow: int = 26, fast: int = 12, signal: int = 9) -> Array:
     """MACD signal line: an EMA of the MACD line.
 
     Args:
