@@ -10,9 +10,8 @@ from ta_indicators.utils.parse_dates import parse_dates
 
 from .rolling import rolling
 
-import matplotlib.dates as mdates
-
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
 
 import pandas as pd
 
@@ -148,11 +147,17 @@ class Ichimoku:
 
         return self.ichimoku
 
-    def plot(self) -> None:
-        """Show a candlestick chart with the lines and the cloud.
+    def plot(self, show: bool = True) -> Axes:
+        """Draw a candlestick chart with the lines and the cloud.
 
         The cloud is green where ``senkou_a`` is above ``senkou_b`` and red where it
         is below. Call ``build`` first.
+
+        Args:
+            show: Open the chart. Pass ``False`` to change or save it first.
+
+        Returns:
+            The matplotlib axes. ``ax.figure.savefig("chart.png")`` saves the chart.
         """
         # Text takes its size when it is created, so set the sizes before the figure
         plt.rc("axes", labelsize=20)
@@ -174,11 +179,7 @@ class Ichimoku:
         draw_candlesticks(ax, self.df)
 
         fig.suptitle("Ichimoku", fontsize=30)
-        plt.ylabel("BTC price ($)")
-
-        ax.xaxis.set_major_locator(mdates.MonthLocator())
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%y"))
-        plt.xticks(rotation=45)
+        plt.ylabel("Price")
 
         # zorder 0 keeps the cloud behind the candles
         plt.fill_between(
@@ -199,4 +200,6 @@ class Ichimoku:
             interpolate=True,
             zorder=0,
         )
-        return plt.show()
+        if show:
+            plt.show()
+        return ax

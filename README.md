@@ -52,6 +52,17 @@ to 2019:11:28 23:00:00 and ships with the package. The other coins (`eth`, `ethu
 `xrp`, `ltc`, `eos` and `ada`) are each downloaded when first read and cached in
 `~/.cache/ta_indicators/ohlcv` (or `$XDG_CACHE_HOME/ta_indicators/ohlcv`).
 
+## Your own data
+
+The indicators take a column, and the charts take a DataFrame with `date`, `open`, `high`,
+`low`, `close` and `volume` columns, in any letter case. These examples fetch candles, add
+an indicator and save a chart:
+
+* [exchange_candles.py](https://github.com/pegahcarter/ta-indicators/blob/master/examples/exchange_candles.py):
+  hourly candles from a crypto exchange, with `ccxt`
+* [yahoo_finance.py](https://github.com/pegahcarter/ta-indicators/blob/master/examples/yahoo_finance.py):
+  daily stock candles, with `yfinance`
+
 ## Charts
 
 `Bollinger`, `Ichimoku` and `Renko` draw charts from a DataFrame with `date`, `open`,
@@ -69,6 +80,15 @@ b = Bollinger(df.tail(24 * 120), interval=24)  # the last 120 grouped candles
 b.build(n=20, ndev=2)
 
 b.plot()
+```
+
+`plot()` opens the chart and returns its matplotlib axes. To change or save any of the
+three charts first, use `plot(show=False)`:
+
+```python
+ax = b.plot(show=False)
+ax.set_ylabel("BTC price ($)")
+ax.figure.savefig("bollinger.png")
 ```
 
 ### Ichimoku
@@ -159,6 +179,10 @@ Most indicators are written in numpy; `sdev` calls pandas. Of `sma`, `rolling`, 
 equivalents on the bundled 7,940 rows, where `ema` is within 5% of pandas. At 1,000,000
 rows all but `sdev` are faster, and `sdev` matches pandas. See the
 [times, charts and analysis](https://github.com/pegahcarter/ta-indicators/blob/master/docs/benchmarks.md).
+
+## Questions and bugs
+
+Open an [issue](https://github.com/pegahcarter/ta-indicators/issues).
 
 ## Contributing
 

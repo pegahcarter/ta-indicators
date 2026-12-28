@@ -11,6 +11,7 @@ from .atr import atr
 
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches
+from matplotlib.axes import Axes
 
 import numpy as np
 import pandas as pd
@@ -171,15 +172,20 @@ class Renko:
         self,
         num_bricks: Optional[int] = None,
         signal_indices: Optional[Sequence[int]] = None,
-    ) -> None:
-        """Show the bricks as a chart.
+        show: bool = True,
+    ) -> Axes:
+        """Draw the bricks as a chart.
 
         Green bricks are up and red are down. The first brick, which has no direction,
         is gray. Call ``build`` first.
 
         Args:
-            num_bricks: Show only the last this many bricks.
+            num_bricks: Draw only the last this many bricks.
             signal_indices: Brick positions to mark with a vertical line.
+            show: Open the chart. Pass ``False`` to change or save it first.
+
+        Returns:
+            The matplotlib axes. ``ax.figure.savefig("chart.png")`` saves the chart.
         """
 
         prices = self.renko["price"]
@@ -206,7 +212,7 @@ class Renko:
         fig.suptitle(f"Renko Chart (brick size = {round(brick_size, 2)})", fontsize=20)
 
         # Add label to Y-axis
-        ax.set_ylabel("Price ($)")
+        ax.set_ylabel("Price")
 
         # Setup X-axis
         x_min = 0
@@ -234,4 +240,6 @@ class Renko:
                 )  # end of patches.Rectangle
             )  # end of ax.add_patch
 
-        return plt.show()
+        if show:
+            plt.show()
+        return ax

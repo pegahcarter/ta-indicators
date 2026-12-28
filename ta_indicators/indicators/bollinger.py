@@ -8,8 +8,8 @@ from ta_indicators.utils.load_df import load_df
 from ta_indicators.utils.draw_candlesticks import draw_candlesticks
 from ta_indicators.utils.parse_dates import parse_dates
 
-import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
+from matplotlib.axes import Axes
 import pandas as pd
 
 from .sma import sma
@@ -89,10 +89,16 @@ class Bollinger:
         self.ndev = ndev
         return self.bollinger
 
-    def plot(self) -> None:
-        """Show a candlestick chart with the average and both bands.
+    def plot(self, show: bool = True) -> Axes:
+        """Draw a candlestick chart with the average and both bands.
 
         Call ``build`` first.
+
+        Args:
+            show: Open the chart. Pass ``False`` to change or save it first.
+
+        Returns:
+            The matplotlib axes. ``ax.figure.savefig("chart.png")`` saves the chart.
         """
         # Text takes its size when it is created, so set the sizes before the figure
         plt.rc("axes", labelsize=20)
@@ -122,12 +128,10 @@ class Bollinger:
 
         draw_candlesticks(ax, self.df)
 
-        ax.xaxis.set_major_formatter(mdates.DateFormatter("%m/%d/%y"))
-        ax.xaxis.set_major_locator(mdates.MonthLocator())
-        plt.xticks(rotation=45)
-
         fig.suptitle("Bollinger Bands", fontsize=30)
-        plt.ylabel("BTC price ($)")
+        plt.ylabel("Price")
         plt.legend()
 
-        return plt.show()
+        if show:
+            plt.show()
+        return ax

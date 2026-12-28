@@ -11,7 +11,7 @@ from matplotlib.axes import Axes
 from matplotlib import colors as mcolors
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
-from matplotlib.dates import date2num
+from matplotlib.dates import AutoDateLocator, ConciseDateFormatter, date2num
 
 from .parse_dates import parse_dates
 
@@ -22,13 +22,21 @@ def _body_width(dates: pd.Series) -> float:
     return 0.8 * float(np.median(gaps)) if len(gaps) else 0.8
 
 
+def _label_dates(ax: Axes, dates: pd.Series) -> None:
+    """ Label the x axis at intervals that suit its range, in the time zone of `dates` """
+
+    locator = AutoDateLocator(tz=dates.dt.tz)
+    ax.xaxis.set_major_locator(locator)
+    ax.xaxis.set_major_formatter(ConciseDateFormatter(locator, tz=dates.dt.tz))
+
+
 def draw_candlesticks(ax: Axes, df: pd.DataFrame) -> Tuple[List[Line2D], List[Rectangle]]:
     """Draw candlesticks on a matplotlib axes.
 
     Each candle is a wick from low to high and a body from open to close, green when
     the close is at or above the open and red otherwise. A body is 0.8 times as wide as
-    the median gap between dates. Rows with a missing value are skipped, and ``df`` is
-    not modified.
+    the median gap between dates. The x axis is labelled with dates or times to suit its
+    range. Rows with a missing value are skipped, and ``df`` is not modified.
 
     Args:
         ax: The axes to draw on.
@@ -79,5 +87,6 @@ def draw_candlesticks(ax: Axes, df: pd.DataFrame) -> Tuple[List[Line2D], List[Re
         patches.append(rect)
         ax.add_patch(rect)
 
+    _label_dates(ax, df['date'])
     ax.autoscale_view()
     return lines, patches

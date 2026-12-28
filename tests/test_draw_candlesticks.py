@@ -99,3 +99,19 @@ def test_no_candles_draws_nothing():
     _, ax = plt.subplots()
 
     assert draw_candlesticks(ax, candles(pd.to_datetime([]))) == ([], [])
+
+
+@pytest.mark.parametrize("tz", [None, "America/New_York"])
+@pytest.mark.parametrize("freq", ["5min", "h", "D", "7D"])
+def test_dates_are_labelled_whatever_the_time_frame(freq, tz):
+    # Regression for #68
+    price = np.arange(300.0)
+    dates = pd.date_range("2022-01-03 09:30", periods=300, freq=freq, tz=tz)
+    df = pd.DataFrame({"date": dates, "open": price, "high": price, "low": price, "close": price})
+    fig, ax = plt.subplots(figsize=(20, 10))
+
+    draw_candlesticks(ax, df)
+    fig.canvas.draw()
+
+    first, last = ax.get_xlim()
+    assert 4 <= sum(first <= tick <= last for tick in ax.get_xticks()) <= 16
