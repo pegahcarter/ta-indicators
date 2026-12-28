@@ -17,6 +17,12 @@
   `macd_signal` and `macd_histogram` (25 and 13), 20 for `cmf` (2) and 4 for
   `td_sequential` (2). Calls that pass their own periods are not affected.
 
+### Fixed
+
+* `ema`, `rsi`, `macd` and the functions built on them take a steady time on long series.
+  NumPy spread two small steps across threads, so the same call on 1,000,000 rows could
+  take several times longer from one run to the next.
+
 ## 1.1.1
 
 ### Added
