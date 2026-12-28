@@ -3,6 +3,7 @@ check if the public API stops returning the type it is documented to return."""
 import numpy as np
 import pandas as pd
 
+import ta_indicators as ta
 from ta_indicators.indicators import (
     Bollinger, Ichimoku, Renko, atr, cmf, ema, macd, macd_histogram,
     macd_signal, rolling, rsi, sdev, sma, td_sequential, tsi,
@@ -17,6 +18,7 @@ array: np.ndarray = series.to_numpy()
 s1: pd.Series = sma(series, n=20)
 a1: np.ndarray = sma(array, n=20)
 s2: pd.Series = ema(series)
+s11: pd.Series = ta.rsi(series)
 a2: np.ndarray = rsi(array, n=14)
 s3: pd.Series = macd(series)
 s4: pd.Series = atr(df["high"], df["low"], df["close"])

@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+* Everything can be used from the top level, such as `import ta_indicators as ta` and
+  `ta.rsi(close)`. The longer imports still work.
+
 ## 1.1.1
 
 ### Added
